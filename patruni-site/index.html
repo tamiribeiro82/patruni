@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patruni Aços — Distribuidora de Telhas e Calhas | Colombo-PR</title>
+  <meta name="description" content="Patruni Aços, distribuidora especializada em telhas e calhas de aço em Colombo e Grande Curitiba. Telhas onduladas, trapezoidais, coloniais e muito mais.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header transparent" id="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">PA</div>
+        <div class="logo-text-wrap">
+          <span class="logo-name">PATRUNI AÇOS</span>
+          <span class="logo-sub">Distribuidora de Telhas e Calhas</span>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html"    class="nav-link">Home</a>
+        <a href="produtos.html" class="nav-link">Produtos</a>
+        <a href="sobre.html"    class="nav-link">Sobre</a>
+        <a href="contato.html"  class="nav-link">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://wa.me/554133676060" target="_blank" rel="noopener"
+           class="btn btn-orange btn-sm header-whatsapp">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <nav class="mobile-nav">
+    <a href="index.html"    class="mobile-nav-link">Home</a>
+    <a href="produtos.html" class="mobile-nav-link">Produtos</a>
+    <a href="sobre.html"    class="mobile-nav-link">Sobre</a>
+    <a href="contato.html"  class="mobile-nav-link">Contato</a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <a href="https://wa.me/554133676060" target="_blank" rel="noopener"
+       class="btn btn-whatsapp" style="width:100%;justify-content:center">
+      <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+    </a>
+    <p>(41) 3367-6060 · Colombo-PR</p>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-content">
+    <div class="hero-badge" id="hero-badge">
+      <i class="fa-solid fa-circle" style="font-size:0.5rem"></i>
+      <span id="hero-badge-text">Distribuidora de Telhas e Calhas</span>
+    </div>
+
+    <h1 id="hero-title">Resistência e Precisão<br>em Cada Cobertura</h1>
+    <p class="hero-text" id="hero-subtitle">
+      Distribuidora especializada em telhas e calhas de aço para construtoras, empresas e residências em toda a Grande Curitiba.
+    </p>
+
+    <div class="hero-actions">
+      <a href="produtos.html" class="btn btn-primary btn-lg" id="hero-cta1">
+        <i class="fa-solid fa-layer-group"></i> Explorar Produtos
+      </a>
+      <a href="https://wa.me/554133676060" target="_blank" rel="noopener"
+         class="btn btn-secondary btn-lg" id="hero-cta2">
+        <i class="fa-brands fa-whatsapp"></i> Falar com Especialista
+      </a>
+    </div>
+
+    <form class="hero-search" id="hero-search-form">
+      <i class="fa-solid fa-magnifying-glass" style="color:rgba(255,255,255,0.55)"></i>
+      <input type="text" id="hero-search-input"
+             placeholder="Buscar produto (ex: Telha Ondulada, Colonial...)">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="hero-stat1-num">15+</div>
+        <div class="hero-stat-label" id="hero-stat1-label">Anos no mercado</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="hero-stat2-num">500+</div>
+        <div class="hero-stat-label" id="hero-stat2-label">Clientes atendidos</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="hero-stat3-num">8</div>
+        <div class="hero-stat-label" id="hero-stat3-label">Linhas de produto</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
+    <span>Rolar</span>
+    <i class="fa-solid fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ===================== CATEGORIES ===================== -->
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Nosso portfólio</span>
+      <h2>Categorias de Produto</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="categories-grid">
+      <a href="produtos.html?cat=telhas" class="category-card reveal">
+        <div class="category-icon">🏗️</div>
+        <div class="category-name">Telhas</div>
+        <div class="category-count" id="cat-count-telhas">5 produtos</div>
+      </a>
+      <a href="produtos.html?cat=calhas" class="category-card reveal" data-delay="100">
+        <div class="category-icon">🌊</div>
+        <div class="category-name">Calhas</div>
+        <div class="category-count" id="cat-count-calhas">Consulte-nos</div>
+      </a>
+      <a href="produtos.html?cat=isolamento" class="category-card reveal" data-delay="200">
+        <div class="category-icon">🔷</div>
+        <div class="category-name">Isolamento EPS</div>
+        <div class="category-count" id="cat-count-iso">1 produto</div>
+      </a>
+      <a href="produtos.html?cat=auxiliares" class="category-card reveal" data-delay="300">
+        <div class="category-icon">🔩</div>
+        <div class="category-name">Auxiliares</div>
+        <div class="category-count" id="cat-count-aux">2 produtos</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURED PRODUCTS ===================== -->
+<section class="products-section" style="background:var(--white)">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Mais procurados</span>
+      <h2>Produtos em Destaque</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="products-grid" id="featured-grid">
+      <!-- Rendered via JS -->
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="produtos.html" class="btn btn-outline btn-lg">
+        Ver catálogo completo <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY PATRUNI ===================== -->
+<section class="connection-block">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" id="conn-tag">Por que nos escolher</span>
+      <h2 id="conn-title">A Patruni faz a diferença na sua obra</h2>
+      <p id="conn-subtitle">Qualidade, pontualidade e suporte técnico especializado para cada projeto.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal">
+        <div class="pillar-icon" id="p1-icon">🏆</div>
+        <div class="pillar-title" id="p1-title">Qualidade Certificada</div>
+        <p class="pillar-desc" id="p1-desc">Trabalhamos com aço galvalume de última geração e materiais de alto padrão em todas as linhas.</p>
+      </div>
+      <div class="pillar-card reveal" data-delay="100">
+        <div class="pillar-icon" id="p2-icon">🚚</div>
+        <div class="pillar-title" id="p2-title">Entrega Pontual</div>
+        <p class="pillar-desc" id="p2-desc">Comprometimento total com os prazos para que sua obra avance sem interrupções.</p>
+      </div>
+      <div class="pillar-card reveal" data-delay="200">
+        <div class="pillar-icon" id="p3-icon">🔧</div>
+        <div class="pillar-title" id="p3-title">Suporte Técnico</div>
+        <p class="pillar-desc" id="p3-desc">Consultoria especializada para escolher o produto ideal para cada tipo de aplicação.</p>
+      </div>
+      <div class="pillar-card reveal" data-delay="300">
+        <div class="pillar-icon" id="p4-icon">🎨</div>
+        <div class="pillar-title" id="p4-title">Personalização</div>
+        <p class="pillar-desc" id="p4-desc">Telhas disponíveis em diversas cores e acabamentos conforme as exigências do seu projeto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" id="test-tag">O que dizem nossos clientes</span>
+      <h2 id="test-title">A confiança de quem já escolheu a Patruni</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" id="t1-text">"A Patruni Aços é nosso fornecedor de confiança há anos. Qualidade e entrega no prazo sempre. Produto excelente e atendimento diferenciado."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JC</div>
+          <div>
+            <div class="testimonial-name" id="t1-name">João Carlos M.</div>
+            <div class="testimonial-role" id="t1-role">Construtora JCM, Colombo-PR</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" data-delay="120">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" id="t2-text">"Excelente atendimento desde o primeiro contato. Produtos de alta qualidade e preço muito justo. Super recomendo para qualquer obra!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AL</div>
+          <div>
+            <div class="testimonial-name" id="t2-name">Ana Lima</div>
+            <div class="testimonial-role" id="t2-role">Arquiteta, Curitiba-PR</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" data-delay="240">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" id="t3-text">"Trabalho com a Patruni em todas as minhas obras há mais de 5 anos. Nunca me decepcionaram. Parceiros de verdade que fazem a diferença!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MS</div>
+          <div>
+            <div class="testimonial-name" id="t3-name">Marcos Silva</div>
+            <div class="testimonial-role" id="t3-role">Empresário, São José dos Pinhais-PR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NEWSLETTER ===================== -->
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-inner">
+      <span class="section-tag" style="color:var(--blue-light)">Fique por dentro</span>
+      <h2 id="news-title">Fique por dentro das novidades</h2>
+      <p id="news-subtitle">Receba promoções exclusivas e atualizações do catálogo no seu e-mail.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" class="newsletter-input" id="news-input"
+               placeholder="Seu melhor e-mail" required>
+        <button type="submit" class="btn btn-primary" id="news-btn">Quero Receber</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <div class="footer-logo-name">PATRUNI <span>AÇOS</span></div>
+        <p class="footer-desc">Distribuidora de Telhas e Calhas. Qualidade em aço para coberturas residenciais, comerciais e industriais em toda a Grande Curitiba.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/patruni.acos" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://wa.me/554133676060" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Produtos</div>
+        <ul class="footer-links">
+          <li><a href="produtos.html?cat=telhas"      class="footer-link">Telhas</a></li>
+          <li><a href="produtos.html?cat=calhas"      class="footer-link">Calhas</a></li>
+          <li><a href="produtos.html?cat=isolamento"  class="footer-link">Isolamento EPS</a></li>
+          <li><a href="produtos.html?cat=auxiliares"  class="footer-link">Auxiliares</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Empresa</div>
+        <ul class="footer-links">
+          <li><a href="sobre.html"   class="footer-link">Sobre nós</a></li>
+          <li><a href="produtos.html" class="footer-link">Catálogo</a></li>
+          <li><a href="contato.html" class="footer-link">Contato</a></li>
+          <li><a href="https://instagram.com/patruni.acos" target="_blank" class="footer-link">@patruni.acos</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contato</div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-location-dot footer-contact-icon"></i>
+          <span>R. Rosália Kubis Weigert, 172 — Roça Grande, Colombo-PR, 83402-730</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-phone footer-contact-icon"></i>
+          <a href="tel:+554133676060" style="color:inherit">(41) 3367-6060</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-brands fa-whatsapp footer-contact-icon"></i>
+          <a href="https://wa.me/554133676060" target="_blank" style="color:inherit">WhatsApp</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-brands fa-instagram footer-contact-icon"></i>
+          <a href="https://instagram.com/patruni.acos" target="_blank" style="color:inherit">@patruni.acos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copyright">© 2025 Patruni Aços. Todos os direitos reservados.</span>
+      <a href="admin-login.html" class="footer-admin-link">Área restrita</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<div class="wa-float" title="Falar no WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  /* ---- Load content from CMS ---- */
+  document.addEventListener('DOMContentLoaded', () => {
+    const c = getContent();
+
+    // Hero
+    const h = c.hero || {};
+    const bg = document.getElementById('hero-bg');
+    if (bg && h.bgImage) bg.style.backgroundImage = `url('${h.bgImage}')`;
+    setText('hero-badge-text', h.badge);
+    setText('hero-title', h.title);
+    setText('hero-subtitle', h.subtitle);
+    setHref('hero-cta1', 'produtos.html');
+    setText('hero-stat1-num', h.stat1Num);
+    setText('hero-stat1-label', h.stat1Label);
+    setText('hero-stat2-num', h.stat2Num);
+    setText('hero-stat2-label', h.stat2Label);
+    setText('hero-stat3-num', h.stat3Num);
+    setText('hero-stat3-label', h.stat3Label);
+
+    // Connection
+    const co = c.connection || {};
+    setText('conn-tag', co.tag);
+    setText('conn-title', co.title);
+    setText('conn-subtitle', co.subtitle);
+    setText('p1-icon', co.p1Icon); setText('p1-title', co.p1Title); setText('p1-desc', co.p1Desc);
+    setText('p2-icon', co.p2Icon); setText('p2-title', co.p2Title); setText('p2-desc', co.p2Desc);
+    setText('p3-icon', co.p3Icon); setText('p3-title', co.p3Title); setText('p3-desc', co.p3Desc);
+    setText('p4-icon', co.p4Icon); setText('p4-title', co.p4Title); setText('p4-desc', co.p4Desc);
+
+    // Testimonials
+    const t = c.testimonials || {};
+    setText('test-tag', t.tag); setText('test-title', t.title);
+    setText('t1-text', `"${t.t1Text}"`); setText('t1-name', t.t1Name); setText('t1-role', t.t1Role);
+    setText('t2-text', `"${t.t2Text}"`); setText('t2-name', t.t2Name); setText('t2-role', t.t2Role);
+    setText('t3-text', `"${t.t3Text}"`); setText('t3-name', t.t3Name); setText('t3-role', t.t3Role);
+
+    // Newsletter
+    const n = c.newsletter || {};
+    setText('news-title', n.title); setText('news-subtitle', n.subtitle);
+    const ni = document.getElementById('news-input');
+    if (ni && n.placeholder) ni.placeholder = n.placeholder;
+    setText('news-btn', n.button);
+
+    // Featured products
+    const products = getProducts();
+    const featured = products.filter(p => p.featured);
+    const grid = document.getElementById('featured-grid');
+    if (grid) {
+      grid.innerHTML = featured.map(p => renderProductCard(p)).join('');
+    }
+
+    // Category counts
+    const cats = {};
+    products.forEach(p => { cats[p.category] = (cats[p.category]||0)+1; });
+    setText('cat-count-telhas', `${cats['telhas']||0} produto${(cats['telhas']||0)!==1?'s':''}`);
+    setText('cat-count-iso',    `${cats['isolamento']||0} produto${(cats['isolamento']||0)!==1?'s':''}`);
+    setText('cat-count-aux',    `${cats['auxiliares']||0} produto${(cats['auxiliares']||0)!==1?'s':''}`);
+
+    // Re-observe reveals
+    observeReveals();
+  });
+
+  function setText(id, val) {
+    const el = document.getElementById(id);
+    if (el && val !== undefined && val !== null) el.textContent = val;
+  }
+  function setHref(id, href) {
+    const el = document.getElementById(id);
+    if (el) el.href = href;
+  }
+  function observeReveals() {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const delay = +e.target.dataset.delay || 0;
+          setTimeout(() => e.target.classList.add('visible'), delay);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
+  }
+</script>
+</body>
+</html>

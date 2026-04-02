@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Produtos — Patruni Aços</title>
+  <meta name="description" content="Catálogo completo de telhas metálicas, calhas, isolamento e acessórios. Patruni Aços — Colombo PR."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav scrolled" id="nav">
+  <a href="index.html" class="nav__logo">
+    <div class="nav__logo-badge">PA</div>
+    <div>
+      <div class="nav__logo-name">PATRUNI AÇOS</div>
+      <div class="nav__logo-sub">DISTRIBUIDORA OFICIAL</div>
+    </div>
+  </a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="produtos.html" class="active">Produtos</a></li>
+    <li><a href="sobre.html">Sobre</a></li>
+    <li><a href="contato.html">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/554133676060" class="nav__wa" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  <button class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav__mobile" id="mobileMenu">
+  <a href="index.html">Home</a><a href="produtos.html" class="active">Produtos</a>
+  <a href="sobre.html">Sobre</a><a href="contato.html">Contato</a>
+  <a href="https://wa.me/554133676060" target="_blank" style="color:var(--green-wa)"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <span class="page-hero__eyebrow">CATÁLOGO</span>
+  <h1 class="page-hero__title">Produtos</h1>
+  <p class="page-hero__sub">Telhas, calhas, isolamento e acessórios para toda sua obra</p>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <button class="filter-btn active" data-cat="todos">Todos</button>
+  <button class="filter-btn" data-cat="telhas">Telhas</button>
+  <button class="filter-btn" data-cat="calhas">Calhas</button>
+  <button class="filter-btn" data-cat="isolamento">Isolamento</button>
+  <button class="filter-btn" data-cat="auxiliares">Auxiliares</button>
+  <div class="search-box">
+    <i class="fas fa-search" style="color:var(--gray-label);font-size:12px"></i>
+    <input type="text" id="searchInput" placeholder="Buscar produto..."/>
+  </div>
+</div>
+
+<!-- GRID -->
+<div class="section" style="background:var(--gray-mist);padding-top:40px">
+  <div class="products-grid" id="productsGrid"></div>
+  <div class="no-results" id="noResults" style="display:none">
+    <div class="no-results__icon">🔍</div>
+    <p class="no-results__text">Nenhum produto encontrado</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <div class="footer__logo"><div class="footer__logo-badge">PA</div><div><div class="footer__logo-name">PATRUNI AÇOS</div><div class="footer__logo-sub">DISTRIBUIDORA OFICIAL</div></div></div>
+      <p class="footer__desc">Distribuidora de telhas metálicas, calhas e acessórios para obras em toda a região metropolitana de Curitiba.</p>
+    </div>
+    <div><div class="footer__heading">Navegação</div><a href="index.html" class="footer__link">Home</a><a href="produtos.html" class="footer__link">Produtos</a><a href="sobre.html" class="footer__link">Sobre</a><a href="contato.html" class="footer__link">Contato</a></div>
+    <div><div class="footer__heading">Produtos</div><a href="produtos.html?cat=telhas" class="footer__link">Telhas Metálicas</a><a href="produtos.html?cat=calhas" class="footer__link">Calhas e Rufos</a><a href="produtos.html?cat=isolamento" class="footer__link">Isolamento Térmico</a><a href="produtos.html?cat=auxiliares" class="footer__link">Acessórios</a></div>
+    <div><div class="footer__heading">Contato</div><div class="footer__info"><span class="footer__info-icon">📍</span><span class="footer__info-text">R. Rosália Kubis Weigert, 172 - Colombo-PR</span></div><div class="footer__info"><span class="footer__info-icon">📞</span><span class="footer__info-text">(41) 3367-6060</span></div><div class="footer__info"><span class="footer__info-icon">🕐</span><span class="footer__info-text">Seg–Sex 8h–18h | Sáb 8h–12h</span></div></div>
+  </div>
+  <div class="footer__bottom"><span class="footer__copy">© 2025 Patruni Aços. Todos os direitos reservados.</span><a href="https://wa.me/554133676060" class="footer__wa-link" target="_blank"><i class="fab fa-whatsapp"></i> (41) 3367-6060</a></div>
+</footer>
+
+<a href="https://wa.me/554133676060" class="wa-float" id="waFloat" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<div id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+let currentFilter = 'todos';
+let currentSearch = '';
+
+function renderGrid() {
+  const grid = document.getElementById('productsGrid');
+  const noRes = document.getElementById('noResults');
+  const all = getProducts();
+  const filtered = all.filter(p => {
+    const matchCat = currentFilter === 'todos' || p.category === currentFilter;
+    const matchQ   = !currentSearch || p.name.toLowerCase().includes(currentSearch.toLowerCase());
+    return matchCat && matchQ;
+  });
+  grid.innerHTML = filtered.map(p => renderProductCard(p)).join('');
+  noRes.style.display = filtered.length ? 'none' : 'block';
+  grid.style.display  = filtered.length ? 'grid' : 'none';
+}
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.cat;
+    renderGrid();
+  });
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', e => {
+  currentSearch = e.target.value;
+  renderGrid();
+});
+
+// Read URL params
+const params = new URLSearchParams(location.search);
+if (params.get('cat')) {
+  const btn = document.querySelector(`.filter-btn[data-cat="${params.get('cat')}"]`);
+  if (btn) { btn.click(); }
+}
+if (params.get('q')) {
+  const si = document.getElementById('searchInput');
+  si.value = params.get('q');
+  currentSearch = params.get('q');
+}
+
+renderGrid();
+</script>
+</body>
+</html>

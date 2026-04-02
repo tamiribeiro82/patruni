@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Painel Admin — Patruni Aços</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-card__logo">
+      <div class="login-card__badge">PA</div>
+      <div>
+        <div class="login-card__title">PATRUNI AÇOS</div>
+        <div class="login-card__sub">Painel Administrativo</div>
+      </div>
+    </div>
+    <h2>Entrar</h2>
+    <p>Acesse com suas credenciais para gerenciar o site.</p>
+    <form id="loginForm">
+      <div class="form-field" style="margin-bottom:14px">
+        <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px;color:var(--graphite)">Usuário</label>
+        <input type="text" class="form-input" id="username" placeholder="admin" autocomplete="username" required/>
+      </div>
+      <div class="form-field" style="margin-bottom:6px">
+        <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px;color:var(--graphite)">Senha</label>
+        <div class="input-wrap">
+          <input type="password" class="form-input" id="password" placeholder="••••••••" autocomplete="current-password" required/>
+          <button type="button" class="toggle-pw" id="togglePw">👁</button>
+        </div>
+      </div>
+      <div class="login-error" id="loginError">Usuário ou senha incorretos.</div>
+      <button type="submit" class="login-submit">Entrar no painel</button>
+    </form>
+    <div class="login-hint">
+      Credenciais padrão: <code>admin</code> / <code>patruni@2024</code>
+    </div>
+  </div>
+</div>
+<script src="js/data.js"></script>
+<script>
+if (isLoggedIn()) location.href = 'admin.html';
+document.getElementById('togglePw').addEventListener('click', function() {
+  const pw = document.getElementById('password');
+  pw.type = pw.type === 'password' ? 'text' : 'password';
+  this.textContent = pw.type === 'password' ? '👁' : '🙈';
+});
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const admin = JSON.parse(localStorage.getItem('ptrn_admin') || '{}');
+  const u = document.getElementById('username').value;
+  const p = document.getElementById('password').value;
+  if (u === admin.username && p === admin.password) {
+    sessionStorage.setItem('ptrn_auth','ok');
+    setTimeout(() => location.href = 'admin.html', 400);
+  } else {
+    document.getElementById('loginError').classList.add('show');
+    setTimeout(() => document.getElementById('loginError').classList.remove('show'), 3000);
+  }
+});
+</script>
+</body>
+</html>

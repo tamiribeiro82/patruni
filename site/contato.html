@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Contato — Patruni Aços</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="nav scrolled" id="nav">
+  <a href="index.html" class="nav__logo">
+    <div class="nav__logo-badge">PA</div>
+    <div><div class="nav__logo-name">PATRUNI AÇOS</div><div class="nav__logo-sub">DISTRIBUIDORA OFICIAL</div></div>
+  </a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="produtos.html">Produtos</a></li>
+    <li><a href="sobre.html">Sobre</a></li>
+    <li><a href="contato.html" class="active">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/554133676060" class="nav__wa" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  <button class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav__mobile" id="mobileMenu">
+  <a href="index.html">Home</a><a href="produtos.html">Produtos</a>
+  <a href="sobre.html">Sobre</a><a href="contato.html" class="active">Contato</a>
+  <a href="https://wa.me/554133676060" target="_blank" style="color:var(--green-wa)"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <span class="page-hero__eyebrow">FALE CONOSCO</span>
+  <h1 class="page-hero__title">Contato</h1>
+  <p class="page-hero__sub">Tire suas dúvidas ou solicite um orçamento sem compromisso.</p>
+</div>
+
+<!-- CONTACT SECTION -->
+<section class="section" style="background:var(--gray-mist)">
+  <div class="contato-grid">
+    <!-- Info -->
+    <div class="reveal">
+      <h2 class="contato-info__title">Informações de contato</h2>
+      <div class="contato-info__divider"></div>
+      <div class="info-cards">
+        <div class="info-card">
+          <span class="info-card__icon">📍</span>
+          <div><div class="info-card__label">ENDEREÇO</div><div class="info-card__value">R. Rosália Kubis Weigert, 172 - Roça Grande, Colombo-PR 83402-730</div></div>
+        </div>
+        <div class="info-card">
+          <span class="info-card__icon">📞</span>
+          <div><div class="info-card__label">TELEFONE</div><div class="info-card__value">(41) 3367-6060</div></div>
+        </div>
+        <div class="info-card">
+          <span class="info-card__icon">💬</span>
+          <div><div class="info-card__label">WHATSAPP</div><div class="info-card__value">(41) 3367-6060</div></div>
+        </div>
+        <div class="info-card">
+          <span class="info-card__icon">🕐</span>
+          <div><div class="info-card__label">HORÁRIO</div><div class="info-card__value">Seg–Sex: 8h às 18h<br>Sáb: 8h às 12h</div></div>
+        </div>
+      </div>
+      <a href="https://wa.me/554133676060?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20voc%C3%AAs." class="btn-wa-lg" target="_blank">
+        <span class="btn-wa-lg__icon"><i class="fab fa-whatsapp"></i></span>
+        Chamar no WhatsApp agora
+      </a>
+    </div>
+
+    <!-- Form -->
+    <div class="contact-form reveal">
+      <h3 class="contact-form__title">Enviar mensagem</h3>
+      <p class="contact-form__sub">Preencha e sua mensagem vai direto para nosso WhatsApp.</p>
+      <form id="contactForm">
+        <div class="form-grid-2" style="margin-bottom:14px">
+          <div class="form-field">
+            <label>Nome *</label>
+            <input type="text" class="form-input" id="contactName" placeholder="Seu nome completo" required/>
+          </div>
+          <div class="form-field">
+            <label>Telefone</label>
+            <input type="tel" class="form-input" id="contactPhone" placeholder="(41) 99999-9999"/>
+          </div>
+        </div>
+        <div class="form-field" style="margin-bottom:14px">
+          <label>Assunto *</label>
+          <select class="form-input" id="contactSubject" required>
+            <option value="">Selecione o assunto</option>
+            <option>Orçamento de telhas</option>
+            <option>Orçamento de calhas</option>
+            <option>Orçamento de isolamento</option>
+            <option>Dúvida técnica</option>
+            <option>Outros</option>
+          </select>
+        </div>
+        <div class="form-field" style="margin-bottom:20px">
+          <label>Mensagem *</label>
+          <textarea class="form-input form-textarea" id="contactMsg" placeholder="Descreva sua necessidade, quantidade estimada, localização da obra..." required></textarea>
+        </div>
+        <button type="submit" class="btn-form-wa">
+          <i class="fab fa-whatsapp" style="font-size:18px"></i> Enviar pelo WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div style="height:380px;background:var(--graphite)">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3601.4!2d-49.2!3d-25.28!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sR.+Ros%C3%A1lia+Kubis+Weigert%2C+172%2C+Colombo+-+PR!5e0!3m2!1spt-BR!2sbr!4v1"
+    width="100%" height="380" style="border:0;display:block;filter:grayscale(30%)" allowfullscreen loading="lazy">
+  </iframe>
+</div>
+
+<footer class="footer">
+  <div class="footer__grid">
+    <div><div class="footer__logo"><div class="footer__logo-badge">PA</div><div><div class="footer__logo-name">PATRUNI AÇOS</div><div class="footer__logo-sub">DISTRIBUIDORA OFICIAL</div></div></div><p class="footer__desc">Distribuidora de telhas metálicas, calhas e acessórios para obras em toda a região metropolitana de Curitiba.</p></div>
+    <div><div class="footer__heading">Navegação</div><a href="index.html" class="footer__link">Home</a><a href="produtos.html" class="footer__link">Produtos</a><a href="sobre.html" class="footer__link">Sobre</a><a href="contato.html" class="footer__link">Contato</a></div>
+    <div><div class="footer__heading">Produtos</div><a href="produtos.html?cat=telhas" class="footer__link">Telhas Metálicas</a><a href="produtos.html?cat=calhas" class="footer__link">Calhas e Rufos</a><a href="produtos.html?cat=isolamento" class="footer__link">Isolamento</a><a href="produtos.html?cat=auxiliares" class="footer__link">Acessórios</a></div>
+    <div><div class="footer__heading">Contato</div><div class="footer__info"><span class="footer__info-icon">📍</span><span class="footer__info-text">R. Rosália Kubis Weigert, 172 - Colombo-PR</span></div><div class="footer__info"><span class="footer__info-icon">📞</span><span class="footer__info-text">(41) 3367-6060</span></div><div class="footer__info"><span class="footer__info-icon">🕐</span><span class="footer__info-text">Seg–Sex 8h–18h | Sáb 8h–12h</span></div></div>
+  </div>
+  <div class="footer__bottom"><span class="footer__copy">© 2025 Patruni Aços. Todos os direitos reservados.</span><a href="https://wa.me/554133676060" class="footer__wa-link" target="_blank"><i class="fab fa-whatsapp"></i> (41) 3367-6060</a></div>
+</footer>
+
+<a href="https://wa.me/554133676060" class="wa-float" id="waFloat" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<div id="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name    = document.getElementById('contactName').value;
+  const phone   = document.getElementById('contactPhone').value;
+  const subject = document.getElementById('contactSubject').value;
+  const msg     = document.getElementById('contactMsg').value;
+  const text = `Olá! Me chamo ${name}.\nAssunto: ${subject}\n\n${msg}${phone ? '\n\nTelefone: ' + phone : ''}`;
+  window.open(`https://wa.me/554133676060?text=${encodeURIComponent(text)}`, '_blank');
+  showToast('✅ Mensagem enviada via WhatsApp!');
+  this.reset();
+});
+</script>
+</body>
+</html>

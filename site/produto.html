@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Produto — Patruni Aços</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="nav scrolled" id="nav">
+  <a href="index.html" class="nav__logo">
+    <div class="nav__logo-badge">PA</div>
+    <div><div class="nav__logo-name">PATRUNI AÇOS</div><div class="nav__logo-sub">DISTRIBUIDORA OFICIAL</div></div>
+  </a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="produtos.html" class="active">Produtos</a></li>
+    <li><a href="sobre.html">Sobre</a></li>
+    <li><a href="contato.html">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/554133676060" class="nav__wa" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  <button class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav__mobile" id="mobileMenu">
+  <a href="index.html">Home</a><a href="produtos.html" class="active">Produtos</a>
+  <a href="sobre.html">Sobre</a><a href="contato.html">Contato</a>
+  <a href="https://wa.me/554133676060" target="_blank" style="color:var(--green-wa)"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+</div>
+
+<!-- BREADCRUMB -->
+<div style="background:var(--white);padding:80px 5% 0;border-bottom:1px solid var(--gray-border)">
+  <div style="padding-bottom:16px;font-size:13px;color:var(--gray-label)">
+    <a href="index.html" style="color:var(--blue)">Home</a> /
+    <a href="produtos.html" style="color:var(--blue)">Produtos</a> /
+    <span id="breadcrumbName">Produto</span>
+  </div>
+</div>
+
+<!-- PRODUCT LAYOUT -->
+<div class="produto-layout" id="produtoLayout" style="background:var(--white)">
+  <p style="color:var(--gray-label);grid-column:1/-1;text-align:center;padding:40px">Carregando produto...</p>
+</div>
+
+<!-- RELATED -->
+<section class="section" style="background:var(--gray-ice)">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;flex-wrap:wrap;gap:12px">
+    <h2 class="section-title" style="margin-bottom:0">Você também pode gostar</h2>
+    <a href="produtos.html" class="btn-outline">Ver todos <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="products-grid" id="relatedGrid"></div>
+</section>
+
+<footer class="footer">
+  <div class="footer__grid">
+    <div><div class="footer__logo"><div class="footer__logo-badge">PA</div><div><div class="footer__logo-name">PATRUNI AÇOS</div><div class="footer__logo-sub">DISTRIBUIDORA OFICIAL</div></div></div><p class="footer__desc">Distribuidora de telhas metálicas, calhas e acessórios para obras em toda a região metropolitana de Curitiba.</p></div>
+    <div><div class="footer__heading">Navegação</div><a href="index.html" class="footer__link">Home</a><a href="produtos.html" class="footer__link">Produtos</a><a href="sobre.html" class="footer__link">Sobre</a><a href="contato.html" class="footer__link">Contato</a></div>
+    <div><div class="footer__heading">Produtos</div><a href="produtos.html?cat=telhas" class="footer__link">Telhas Metálicas</a><a href="produtos.html?cat=calhas" class="footer__link">Calhas e Rufos</a><a href="produtos.html?cat=isolamento" class="footer__link">Isolamento</a><a href="produtos.html?cat=auxiliares" class="footer__link">Acessórios</a></div>
+    <div><div class="footer__heading">Contato</div><div class="footer__info"><span class="footer__info-icon">📍</span><span class="footer__info-text">R. Rosália Kubis Weigert, 172 - Colombo-PR</span></div><div class="footer__info"><span class="footer__info-icon">📞</span><span class="footer__info-text">(41) 3367-6060</span></div></div>
+  </div>
+  <div class="footer__bottom"><span class="footer__copy">© 2025 Patruni Aços.</span><a href="https://wa.me/554133676060" class="footer__wa-link" target="_blank"><i class="fab fa-whatsapp"></i> (41) 3367-6060</a></div>
+</footer>
+
+<a href="https://wa.me/554133676060" class="wa-float" id="waFloat" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<div id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+const id = parseInt(new URLSearchParams(location.search).get('id'));
+const p  = getProducts().find(x => x.id === id);
+
+if (!p) {
+  document.getElementById('produtoLayout').innerHTML =
+    `<div style="grid-column:1/-1;text-align:center;padding:80px">
+      <p style="font-size:18px;color:var(--gray-label)">Produto não encontrado.</p>
+      <a href="produtos.html" class="btn-primary" style="margin-top:20px;display:inline-flex">← Voltar ao catálogo</a>
+    </div>`;
+} else {
+  document.title = `${p.name} — Patruni Aços`;
+  document.getElementById('breadcrumbName').textContent = p.name;
+
+  const badgeColor = p.badge === 'Novo' ? '#2D9E6B' : p.badge === 'Destaque' ? 'var(--orange)' : 'var(--blue)';
+  const specs = (p.specs || []).map(s => {
+    const [k,v] = s.split(':');
+    return `<div class="spec-row"><span>${k||s}</span><span>${v||''}</span></div>`;
+  }).join('');
+  const feats = (p.features || []).map(f =>
+    `<div class="feature-item"><div class="feature-icon">✓</div><span>${f}</span></div>`
+  ).join('');
+  const imgs = [p.image, ...(p.images||[])].filter(Boolean);
+  const thumbsHTML = imgs.slice(0,4).map((img,i) =>
+    `<div class="produto-gallery__thumb ${i===0?'active':''}" data-img="${img}">
+      <img src="${img}" alt="${p.name}"/>
+    </div>`
+  ).join('');
+
+  document.getElementById('produtoLayout').innerHTML = `
+    <div>
+      <div class="produto-gallery__main">
+        <img src="${imgs[0]||'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80'}" alt="${p.name}" id="mainImg"/>
+      </div>
+      <div class="produto-gallery__thumbs">${thumbsHTML}</div>
+    </div>
+    <div>
+      <div class="produto-info__cat">${p.category||''}</div>
+      ${p.badge ? `<span style="display:inline-block;background:${badgeColor};color:white;border-radius:999px;padding:3px 12px;font-size:10px;font-weight:700;margin-bottom:10px">${p.badge}</span>` : ''}
+      <h1 class="produto-info__title">${p.name}</h1>
+      <p class="produto-info__desc">${p.description||''}</p>
+      ${specs ? `<div class="produto-info__specs"><h4>ESPECIFICAÇÕES TÉCNICAS</h4>${specs}</div>` : ''}
+      ${feats ? `<div class="produto-info__features"><h4>DIFERENCIAIS</h4>${feats}</div>` : ''}
+      <button class="produto-info__wa" id="waBtn" onclick="sendWA('${p.name.replace(/'/g,"\\'")}')">
+        <i class="fab fa-whatsapp" style="font-size:20px"></i> Solicitar orçamento pelo WhatsApp
+      </button>
+    </div>`;
+
+  // Thumb click
+  document.querySelectorAll('.produto-gallery__thumb').forEach(t => {
+    t.addEventListener('click', () => {
+      document.getElementById('mainImg').src = t.dataset.img;
+      document.querySelectorAll('.produto-gallery__thumb').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+
+  // Related
+  const related = getProducts().filter(x => x.category === p.category && x.id !== p.id).slice(0,3);
+  document.getElementById('relatedGrid').innerHTML = related.map(r => renderProductCard(r)).join('');
+}
+
+function sendWA(name) {
+  const btn = document.getElementById('waBtn');
+  btn.classList.add('sending');
+  btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Enviando...';
+  setTimeout(() => {
+    const msg = `Olá! Tenho interesse no produto: ${name}. Poderia me enviar um orçamento?`;
+    window.open(`https://wa.me/554133676060?text=${encodeURIComponent(msg)}`, '_blank');
+    btn.classList.remove('sending');
+    btn.innerHTML = '<i class="fab fa-whatsapp" style="font-size:20px"></i> Solicitar orçamento pelo WhatsApp';
+    showToast('✅ WhatsApp aberto com sucesso!');
+  }, 600);
+}
+</script>
+</body>
+</html>
