@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" fill="none">
+  <!-- Icon: geometric PA mark (parallelogram layers) -->
+  <g>
+    <polygon points="4,56 22,8 34,8 16,56" fill="#1E84BB"/>
+    <polygon points="20,56 38,8 54,8 36,56" fill="#0F466E"/>
+    <polygon points="14,56 32,8 44,8 26,56" fill="#1E84BB" opacity="0.6"/>
+    <!-- Horizontal bar (A crossbar feel) -->
+    <rect x="10" y="36" width="38" height="5" rx="2" fill="white" opacity="0.15"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="68" y="30" font-family="'Arial Black',Arial,sans-serif"
+        font-weight="900" font-size="22" fill="white" letter-spacing="1.8">PATRUNI AÇOS</text>
+  <text x="68" y="50" font-family="Arial,sans-serif"
+        font-weight="400" font-size="10.5" fill="#5BB8F0" letter-spacing="2.2">DISTRIBUIDORA DE TELHAS E CALHAS</text>
+</svg>

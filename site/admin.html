@@ -8,6 +8,66 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ─── Nav ─── */
+    .nav-group-label{font-size:10px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.35);text-transform:uppercase;padding:14px 20px 4px;margin-top:4px}
+    /* ─── Field helpers ─── */
+    .section-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-label);margin-bottom:4px}
+    .field-group{background:var(--white);border:1px solid var(--gray-border);border-radius:var(--radius-lg);padding:20px;margin-bottom:16px}
+    .field-group h4{font-size:13px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+    .field-group h4 i{color:var(--blue);font-size:12px}
+    .form-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .content-save-bar{position:sticky;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--gray-border);padding:14px 0;margin-top:28px;display:flex;align-items:center;gap:12px}
+    textarea.form-input{min-height:80px;resize:vertical}
+    /* ─── Image upload ─── */
+    .img-upload-row{display:flex;align-items:center;gap:10px;margin-top:6px}
+    .img-upload-row input[type=text]{flex:1}
+    .img-upload-row label{cursor:pointer;background:var(--gray-bg);border:1px solid var(--gray-border);border-radius:var(--radius-sm);padding:8px 14px;font-size:12px;font-weight:600;white-space:nowrap;transition:background .2s}
+    .img-upload-row label:hover{background:var(--gray-border)}
+    .img-preview{width:52px;height:40px;border-radius:6px;object-fit:cover;border:1px solid var(--gray-border);background:#f3f4f6;display:none}
+    .img-preview.show{display:block}
+    /* ─── Toggle switch ─── */
+    .toggle-switch{position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0}
+    .toggle-switch input{opacity:0;width:0;height:0}
+    .toggle-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#CBD5E1;transition:.3s;border-radius:24px}
+    .toggle-slider:before{position:absolute;content:'';height:18px;width:18px;left:3px;bottom:3px;background:white;transition:.3s;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+    input:checked + .toggle-slider{background:var(--blue)}
+    input:checked + .toggle-slider:before{transform:translateX(20px)}
+    .visibility-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--gray-border)}
+    .visibility-row:last-child{border-bottom:none}
+    .visibility-row__info{}
+    .visibility-row__label{font-size:14px;font-weight:600}
+    .visibility-row__sub{font-size:12px;color:var(--gray-label);margin-top:2px}
+    /* ─── Category cards ─── */
+    .cat-editor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .cat-editor-card{background:var(--gray-bg);border:1px solid var(--gray-border);border-radius:var(--radius-sm);padding:16px}
+    .cat-editor-card__title{font-size:12px;font-weight:700;margin-bottom:12px;color:var(--blue)}
+    /* ─── Testimonials ─── */
+    .testi-admin-card{background:var(--white);border:1px solid var(--gray-border);border-radius:var(--radius-lg);padding:16px 18px;display:flex;align-items:flex-start;gap:14px;margin-bottom:10px}
+    .testi-admin-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--gray-bg);flex-shrink:0}
+    .testi-admin-body{flex:1;min-width:0}
+    .testi-admin-name{font-weight:700;font-size:14px}
+    .testi-admin-role{font-size:12px;color:var(--gray-label);margin-bottom:6px}
+    .testi-admin-text{font-size:13px;color:var(--graphite);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .testi-admin-actions{display:flex;gap:6px;flex-shrink:0;margin-left:8px}
+    .stars-input{display:flex;gap:4px;margin-top:6px}
+    .star-btn{background:none;border:none;font-size:20px;cursor:pointer;color:#D1D5DB;transition:color .15s;padding:0}
+    .star-btn.active,.star-btn:hover{color:#FBBF24}
+    /* ─── User cards ─── */
+    .user-card{background:var(--white);border:1px solid var(--gray-border);border-radius:var(--radius-lg);padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:10px}
+    .user-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#1565A8);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0}
+    .user-info{flex:1}
+    .user-info__name{font-weight:700;font-size:14px}
+    .user-info__meta{font-size:12px;color:var(--gray-label);margin-top:2px}
+    .user-role-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:#EFF6FF;color:var(--blue)}
+    .user-role-badge.admin{background:#FFF7ED;color:#D97706}
+    /* ─── Multi-image tabs ─── */
+    .img-tabs{display:flex;gap:0;border-bottom:2px solid var(--gray-border);margin-bottom:14px}
+    .img-tab{padding:8px 16px;font-size:13px;font-weight:600;border:none;background:none;cursor:pointer;color:var(--gray-label);border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .2s}
+    .img-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+    .img-panel{display:none}
+    .img-panel.active{display:block}
+  </style>
 </head>
 <body>
 <div class="admin-layout">
@@ -15,13 +75,20 @@
   <!-- SIDEBAR -->
   <aside class="admin-sidebar">
     <div class="admin-sidebar__logo">
+      <div style="background:#2a2a35;border-radius:8px;padding:8px 12px;display:inline-block;margin-bottom:6px">
+        <img src="img/logo.png" alt="Patruni Aços" style="height:28px;width:auto;display:block"/>
+      </div>
       <div class="admin-sidebar__logo-name">PATRUNI AÇOS</div>
       <div class="admin-sidebar__logo-sub">Painel Administrativo</div>
     </div>
     <nav class="admin-nav">
       <button class="admin-nav__item active" data-section="dashboard"><i class="fas fa-chart-bar" style="width:16px"></i> Dashboard</button>
       <button class="admin-nav__item" data-section="products"><i class="fas fa-box" style="width:16px"></i> Produtos</button>
-      <button class="admin-nav__item" data-section="content"><i class="fas fa-file-alt" style="width:16px"></i> Conteúdo</button>
+      <button class="admin-nav__item" data-section="users"><i class="fas fa-users" style="width:16px"></i> Usuários</button>
+      <div class="nav-group-label">Conteúdo</div>
+      <button class="admin-nav__item" data-section="content-home"><i class="fas fa-home" style="width:16px"></i> Home</button>
+      <button class="admin-nav__item" data-section="content-sobre"><i class="fas fa-building" style="width:16px"></i> Sobre</button>
+      <button class="admin-nav__item" data-section="content-contato"><i class="fas fa-envelope" style="width:16px"></i> Contato</button>
       <div class="admin-nav__sep"></div>
       <button class="admin-nav__item" data-section="settings"><i class="fas fa-cog" style="width:16px"></i> Configurações</button>
       <a href="index.html" target="_blank" class="admin-nav__item"><i class="fas fa-external-link-alt" style="width:16px"></i> Ver site</a>
@@ -43,7 +110,7 @@
 
     <div class="admin-content">
 
-      <!-- DASHBOARD -->
+      <!-- ═══════════════════ DASHBOARD ═══════════════════ -->
       <div id="section-dashboard">
         <div class="admin-stats" id="statsRow"></div>
         <div style="background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--gray-border);overflow:hidden">
@@ -57,44 +124,293 @@
         </div>
       </div>
 
-      <!-- PRODUCTS -->
+      <!-- ═══════════════════ PRODUCTS ═══════════════════ -->
       <div id="section-products" style="display:none">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
           <h3 style="font-weight:700">Todos os produtos (<span id="product-count">0</span>)</h3>
-          <button class="btn-primary" onclick="openModal()" style="font-size:13px"><i class="fas fa-plus"></i> Novo produto</button>
+          <button class="btn-primary" onclick="openProductModal()" style="font-size:13px"><i class="fas fa-plus"></i> Novo produto</button>
         </div>
         <table class="admin-table"><thead><tr>
           <th></th><th>Produto</th><th>Categoria</th><th>Destaque</th><th>Ações</th>
         </tr></thead><tbody id="productsTable"></tbody></table>
       </div>
 
-      <!-- CONTENT -->
-      <div id="section-content" style="display:none">
-        <p style="color:var(--gray-text);margin-bottom:20px;font-size:14px">Edite os textos exibidos nas páginas do site.</p>
-        <div id="contentAccordion"></div>
-        <button class="btn-primary" onclick="saveAllContent()" style="margin-top:20px"><i class="fas fa-save"></i> Salvar conteúdo</button>
+      <!-- ═══════════════════ USERS ═══════════════════ -->
+      <div id="section-users" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <p style="color:var(--gray-text);font-size:14px">Gerencie os usuários com acesso ao painel.</p>
+          <button class="btn-primary" onclick="openUserModal()" style="font-size:13px"><i class="fas fa-user-plus"></i> Novo usuário</button>
+        </div>
+        <div id="usersList"></div>
       </div>
 
-      <!-- SETTINGS -->
+      <!-- ═══════════════════ CONTENT HOME ═══════════════════ -->
+      <div id="section-content-home" style="display:none">
+        <p style="color:var(--gray-text);font-size:14px;margin-bottom:20px">Edite os textos, imagens e visibilidade das seções da página inicial.</p>
+
+        <!-- VISIBILITY TOGGLES -->
+        <div class="field-group">
+          <h4><i class="fas fa-eye"></i> Visibilidade das seções</h4>
+          <div class="visibility-row">
+            <div class="visibility-row__info">
+              <div class="visibility-row__label">Nosso Catálogo (categorias)</div>
+              <div class="visibility-row__sub">Grade com os 4 grupos de produtos</div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" id="vis_categories"/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="visibility-row">
+            <div class="visibility-row__info">
+              <div class="visibility-row__label">Produtos em Destaque</div>
+              <div class="visibility-row__sub">Até 4 produtos marcados como destaque</div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" id="vis_featured"/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="visibility-row">
+            <div class="visibility-row__info">
+              <div class="visibility-row__label">Por que nos escolher?</div>
+              <div class="visibility-row__sub">Seção com diferenciais e estatísticas</div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" id="vis_why"/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="visibility-row">
+            <div class="visibility-row__info">
+              <div class="visibility-row__label">Depoimentos de clientes</div>
+              <div class="visibility-row__sub">Cards de avaliação de clientes</div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" id="vis_testimonials"/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="visibility-row">
+            <div class="visibility-row__info">
+              <div class="visibility-row__label">Faixa de chamada (CTA)</div>
+              <div class="visibility-row__sub">Faixa azul com botão de WhatsApp</div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" id="vis_ctaBand"/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="visibility-row">
+            <div class="visibility-row__info">
+              <div class="visibility-row__label">Newsletter</div>
+              <div class="visibility-row__sub">Formulário de captura de e-mail</div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" id="vis_newsletter"/><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+
+        <!-- HERO -->
+        <div class="field-group">
+          <h4><i class="fas fa-image"></i> Seção Hero (Banner principal)</h4>
+          <div style="margin-bottom:12px">
+            <div class="section-label">Badge / etiqueta</div>
+            <input type="text" class="form-input" id="home_hero_badge"/>
+          </div>
+          <div style="margin-bottom:12px">
+            <div class="section-label">Título principal</div>
+            <textarea class="form-input" id="home_hero_title" rows="2"></textarea>
+          </div>
+          <div style="margin-bottom:12px">
+            <div class="section-label">Subtítulo</div>
+            <textarea class="form-input" id="home_hero_subtitle" rows="2"></textarea>
+          </div>
+          <div style="margin-bottom:12px">
+            <div class="section-label">Imagem de fundo</div>
+            <div class="img-upload-row">
+              <input type="text" class="form-input" id="home_hero_bgImage" placeholder="URL ou img/arquivo.jpg"/>
+              <label><i class="fas fa-upload"></i> Arquivo<input type="file" accept="image/*" style="display:none" onchange="handleImageFile(this,'home_hero_bgImage','home_hero_bgPreview')"/></label>
+              <img id="home_hero_bgPreview" class="img-preview" src="" alt=""/>
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:12px">
+            <div><div class="section-label">Botão CTA 1</div><input type="text" class="form-input" id="home_hero_cta1"/></div>
+            <div><div class="section-label">Botão CTA 2</div><input type="text" class="form-input" id="home_hero_cta2"/></div>
+          </div>
+          <div class="form-grid-3">
+            <div>
+              <div class="section-label">Stat 1 — Número</div><input type="text" class="form-input" id="home_hero_stat1"/>
+              <div class="section-label" style="margin-top:8px">Rótulo</div><input type="text" class="form-input" id="home_hero_stat1label"/>
+            </div>
+            <div>
+              <div class="section-label">Stat 2 — Número</div><input type="text" class="form-input" id="home_hero_stat2"/>
+              <div class="section-label" style="margin-top:8px">Rótulo</div><input type="text" class="form-input" id="home_hero_stat2label"/>
+            </div>
+            <div>
+              <div class="section-label">Stat 3 — Número</div><input type="text" class="form-input" id="home_hero_stat3"/>
+              <div class="section-label" style="margin-top:8px">Rótulo</div><input type="text" class="form-input" id="home_hero_stat3label"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORIES (Nosso Catálogo) -->
+        <div class="field-group">
+          <h4><i class="fas fa-th-large"></i> Seção "Nosso Catálogo" — 4 categorias</h4>
+          <div class="cat-editor-grid" id="catEditorGrid"></div>
+        </div>
+
+        <!-- WHY -->
+        <div class="field-group">
+          <h4><i class="fas fa-star"></i> Seção "Por que nos escolher?"</h4>
+          <div style="margin-bottom:12px"><div class="section-label">Título</div><input type="text" class="form-input" id="home_why_title"/></div>
+          <div style="margin-bottom:12px"><div class="section-label">Texto</div><textarea class="form-input" id="home_why_text" rows="3"></textarea></div>
+          <div style="margin-bottom:12px">
+            <div class="section-label">Imagem lateral</div>
+            <div class="img-upload-row">
+              <input type="text" class="form-input" id="home_why_image" placeholder="URL da imagem"/>
+              <label><i class="fas fa-upload"></i> Arquivo<input type="file" accept="image/*" style="display:none" onchange="handleImageFile(this,'home_why_image','home_why_imgPreview')"/></label>
+              <img id="home_why_imgPreview" class="img-preview" src="" alt=""/>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <div class="section-label">Número destaque</div><input type="text" class="form-input" id="home_why_statNum"/>
+              <div class="section-label" style="margin-top:8px">Rótulo</div><input type="text" class="form-input" id="home_why_statLabel"/>
+            </div>
+            <div>
+              <div class="section-label">Badge — número</div><input type="text" class="form-input" id="home_why_badgeNum"/>
+              <div class="section-label" style="margin-top:8px">Badge — rótulo</div><input type="text" class="form-input" id="home_why_badgeLabel"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- TESTIMONIALS -->
+        <div class="field-group">
+          <h4 style="justify-content:space-between">
+            <span><i class="fas fa-quote-left"></i> Depoimentos de clientes</span>
+            <button class="btn-primary" onclick="openTestimonialModal()" style="font-size:12px;padding:6px 14px"><i class="fas fa-plus"></i> Adicionar</button>
+          </h4>
+          <div id="testiAdminList"></div>
+          <p id="testiEmpty" style="color:var(--gray-label);font-size:13px;display:none">Nenhum depoimento ainda. Clique em "Adicionar" para criar o primeiro.</p>
+        </div>
+
+        <!-- CTA BAND -->
+        <div class="field-group">
+          <h4><i class="fas fa-bolt"></i> Faixa de chamada para ação</h4>
+          <div style="margin-bottom:12px"><div class="section-label">Título</div><input type="text" class="form-input" id="home_cta_title"/></div>
+          <div style="margin-bottom:12px"><div class="section-label">Subtítulo</div><input type="text" class="form-input" id="home_cta_subtitle"/></div>
+          <div><div class="section-label">Texto do botão</div><input type="text" class="form-input" id="home_cta_btnText"/></div>
+        </div>
+
+        <!-- NEWSLETTER -->
+        <div class="field-group">
+          <h4><i class="fas fa-envelope-open-text"></i> Newsletter</h4>
+          <div style="margin-bottom:12px"><div class="section-label">Título</div><input type="text" class="form-input" id="home_newsletter_title"/></div>
+          <div style="margin-bottom:12px"><div class="section-label">Subtítulo</div><input type="text" class="form-input" id="home_newsletter_subtitle"/></div>
+          <div><div class="section-label">Texto do botão</div><input type="text" class="form-input" id="home_newsletter_btnText"/></div>
+        </div>
+
+        <div class="content-save-bar">
+          <button class="btn-primary" onclick="saveContentHome()"><i class="fas fa-save"></i> Salvar Home</button>
+          <span id="home-save-msg" style="font-size:13px;color:var(--green-wa);display:none;font-weight:600">✅ Salvo!</span>
+        </div>
+      </div>
+
+      <!-- ═══════════════════ CONTENT SOBRE ═══════════════════ -->
+      <div id="section-content-sobre" style="display:none">
+        <p style="color:var(--gray-text);font-size:14px;margin-bottom:20px">Edite os textos e imagens da página Sobre.</p>
+        <div class="field-group">
+          <h4><i class="fas fa-image"></i> Hero da página Sobre</h4>
+          <div style="margin-bottom:12px"><div class="section-label">Título</div><input type="text" class="form-input" id="sobre_hero_title"/></div>
+          <div><div class="section-label">Subtítulo</div><textarea class="form-input" id="sobre_hero_subtitle" rows="2"></textarea></div>
+        </div>
+        <div class="field-group">
+          <h4><i class="fas fa-history"></i> Seção História</h4>
+          <div style="margin-bottom:12px"><div class="section-label">Título</div><input type="text" class="form-input" id="sobre_history_title"/></div>
+          <div style="margin-bottom:12px"><div class="section-label">Parágrafo 1</div><textarea class="form-input" id="sobre_history_text1" rows="3"></textarea></div>
+          <div style="margin-bottom:12px"><div class="section-label">Parágrafo 2</div><textarea class="form-input" id="sobre_history_text2" rows="3"></textarea></div>
+          <div style="margin-bottom:12px"><div class="section-label">Citação em destaque</div><textarea class="form-input" id="sobre_history_quote" rows="2"></textarea></div>
+          <div style="margin-bottom:12px"><div class="section-label">Autor da citação</div><input type="text" class="form-input" id="sobre_history_quoteAuthor"/></div>
+          <div style="margin-bottom:12px">
+            <div class="section-label">Imagem lateral</div>
+            <div class="img-upload-row">
+              <input type="text" class="form-input" id="sobre_history_image" placeholder="URL da imagem"/>
+              <label><i class="fas fa-upload"></i> Arquivo<input type="file" accept="image/*" style="display:none" onchange="handleImageFile(this,'sobre_history_image','sobre_hist_imgPreview')"/></label>
+              <img id="sobre_hist_imgPreview" class="img-preview" src="" alt=""/>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div><div class="section-label">Badge — número</div><input type="text" class="form-input" id="sobre_history_badgeNum"/></div>
+            <div><div class="section-label">Badge — rótulo</div><input type="text" class="form-input" id="sobre_history_badgeLabel"/></div>
+          </div>
+        </div>
+        <div class="field-group">
+          <h4><i class="fas fa-bullseye"></i> Seção Missão</h4>
+          <div style="margin-bottom:12px"><div class="section-label">Título</div><input type="text" class="form-input" id="sobre_mission_title"/></div>
+          <div><div class="section-label">Texto</div><textarea class="form-input" id="sobre_mission_text" rows="3"></textarea></div>
+        </div>
+        <div class="field-group">
+          <h4><i class="fas fa-columns"></i> Pilares (4 cards)</h4>
+          <div class="form-grid-2">
+            <div style="margin-bottom:12px">
+              <div class="section-label">Pilar 1 — Título</div><input type="text" class="form-input" id="sobre_pillars_p1title"/>
+              <div class="section-label" style="margin-top:8px">Texto</div><textarea class="form-input" id="sobre_pillars_p1text" rows="2"></textarea>
+            </div>
+            <div style="margin-bottom:12px">
+              <div class="section-label">Pilar 2 — Título</div><input type="text" class="form-input" id="sobre_pillars_p2title"/>
+              <div class="section-label" style="margin-top:8px">Texto</div><textarea class="form-input" id="sobre_pillars_p2text" rows="2"></textarea>
+            </div>
+            <div style="margin-bottom:12px">
+              <div class="section-label">Pilar 3 — Título</div><input type="text" class="form-input" id="sobre_pillars_p3title"/>
+              <div class="section-label" style="margin-top:8px">Texto</div><textarea class="form-input" id="sobre_pillars_p3text" rows="2"></textarea>
+            </div>
+            <div>
+              <div class="section-label">Pilar 4 — Título</div><input type="text" class="form-input" id="sobre_pillars_p4title"/>
+              <div class="section-label" style="margin-top:8px">Texto</div><textarea class="form-input" id="sobre_pillars_p4text" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="content-save-bar">
+          <button class="btn-primary" onclick="saveContentSobre()"><i class="fas fa-save"></i> Salvar Sobre</button>
+          <span id="sobre-save-msg" style="font-size:13px;color:var(--green-wa);display:none;font-weight:600">✅ Salvo!</span>
+        </div>
+      </div>
+
+      <!-- ═══════════════════ CONTENT CONTATO ═══════════════════ -->
+      <div id="section-content-contato" style="display:none">
+        <p style="color:var(--gray-text);font-size:14px;margin-bottom:20px">Edite os textos e informações da página Contato.</p>
+        <div class="field-group">
+          <h4><i class="fas fa-image"></i> Hero da página Contato</h4>
+          <div style="margin-bottom:12px"><div class="section-label">Título</div><input type="text" class="form-input" id="contato_hero_title"/></div>
+          <div><div class="section-label">Subtítulo</div><textarea class="form-input" id="contato_hero_subtitle" rows="2"></textarea></div>
+        </div>
+        <div class="field-group">
+          <h4><i class="fas fa-map-marker-alt"></i> Informações de contato</h4>
+          <div style="margin-bottom:12px"><div class="section-label">Endereço</div><input type="text" class="form-input" id="contato_info_address"/></div>
+          <div class="form-grid-2" style="margin-bottom:12px">
+            <div><div class="section-label">Telefone</div><input type="text" class="form-input" id="contato_info_phone"/></div>
+            <div><div class="section-label">WhatsApp (número com DDI, só dígitos)</div><input type="text" class="form-input" id="contato_info_whatsapp" placeholder="554133676060"/></div>
+          </div>
+          <div style="margin-bottom:12px"><div class="section-label">Horário</div><input type="text" class="form-input" id="contato_info_hours"/></div>
+          <div><div class="section-label">Instagram</div><input type="text" class="form-input" id="contato_info_instagram"/></div>
+        </div>
+        <div class="field-group">
+          <h4><i class="fas fa-paper-plane"></i> Formulário de contato</h4>
+          <div style="margin-bottom:12px"><div class="section-label">Título</div><input type="text" class="form-input" id="contato_form_title"/></div>
+          <div style="margin-bottom:12px"><div class="section-label">Subtítulo</div><textarea class="form-input" id="contato_form_subtitle" rows="2"></textarea></div>
+          <div><div class="section-label">Texto do botão</div><input type="text" class="form-input" id="contato_form_btnText"/></div>
+        </div>
+        <div class="content-save-bar">
+          <button class="btn-primary" onclick="saveContentContato()"><i class="fas fa-save"></i> Salvar Contato</button>
+          <span id="contato-save-msg" style="font-size:13px;color:var(--green-wa);display:none;font-weight:600">✅ Salvo!</span>
+        </div>
+      </div>
+
+      <!-- ═══════════════════ SETTINGS ═══════════════════ -->
       <div id="section-settings" style="display:none">
         <div style="max-width:480px">
-          <h3 style="font-weight:700;margin-bottom:20px">Alterar credenciais</h3>
+          <h3 style="font-weight:700;margin-bottom:20px">Minha conta</h3>
           <div class="form-field" style="margin-bottom:14px">
             <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Novo usuário</label>
-            <input type="text" class="form-input" id="newUser" placeholder="admin"/>
+            <input type="text" class="form-input" id="newUser"/>
           </div>
           <div class="form-field" style="margin-bottom:14px">
             <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Nova senha</label>
-            <input type="password" class="form-input" id="newPw" placeholder="Nova senha"/>
+            <input type="password" class="form-input" id="newPw"/>
           </div>
           <div class="form-field" style="margin-bottom:20px">
             <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Confirmar senha</label>
-            <input type="password" class="form-input" id="confirmPw" placeholder="Confirmar"/>
+            <input type="password" class="form-input" id="confirmPw"/>
           </div>
           <button class="btn-primary" onclick="saveCredentials()"><i class="fas fa-save"></i> Salvar credenciais</button>
           <div style="margin-top:32px;padding-top:24px;border-top:1px solid var(--gray-border)">
             <h3 style="font-weight:700;margin-bottom:10px;color:#DC2626">Zona de perigo</h3>
-            <p style="color:var(--gray-text);font-size:13px;margin-bottom:16px">Restaura todos os produtos e configurações para os valores padrão de fábrica.</p>
+            <p style="color:var(--gray-text);font-size:13px;margin-bottom:16px">Restaura todos os dados para os valores padrão de fábrica.</p>
             <button onclick="resetData()" style="background:#FEF2F2;color:#DC2626;border:1px solid #FECACA;padding:10px 20px;border-radius:var(--radius-sm);font-weight:700;cursor:pointer">
               <i class="fas fa-trash-alt"></i> Restaurar dados padrão
             </button>
@@ -102,16 +418,16 @@
         </div>
       </div>
 
-    </div>
+    </div><!-- /admin-content -->
   </main>
 </div>
 
-<!-- PRODUCT MODAL -->
-<div class="modal-overlay" id="modalOverlay" style="display:none" onclick="if(event.target===this)closeModal()">
+<!-- ═══ MODAL: PRODUCT ═══ -->
+<div class="modal-overlay" id="productModalOverlay" style="display:none" onclick="if(event.target===this)closeProductModal()">
   <div class="modal">
     <div class="modal__header">
-      <h3 class="modal__title" id="modalTitle">Novo produto</h3>
-      <button class="modal__close" onclick="closeModal()">×</button>
+      <h3 class="modal__title" id="productModalTitle">Novo produto</h3>
+      <button class="modal__close" onclick="closeProductModal()">×</button>
     </div>
     <div class="modal__body">
       <input type="hidden" id="editId"/>
@@ -126,7 +442,7 @@
           </select>
         </div>
       </div>
-      <div class="form-field" style="margin-bottom:14px"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Descrição</label><textarea class="form-input form-textarea" id="fDesc" rows="3" style="min-height:80px"></textarea></div>
+      <div class="form-field" style="margin-bottom:14px"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Descrição</label><textarea class="form-input" id="fDesc" rows="3"></textarea></div>
       <div class="form-grid-2" style="margin-bottom:14px">
         <div class="form-field"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Badge</label>
           <select class="form-input" id="fBadge"><option value="">Nenhum</option><option>Destaque</option><option>Novo</option><option>Mais vendida</option><option>Industrial</option></select>
@@ -135,10 +451,127 @@
           <select class="form-input" id="fFeatured"><option value="0">Não</option><option value="1">Sim</option></select>
         </div>
       </div>
-      <div class="form-field" style="margin-bottom:14px"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">URL da imagem principal</label><input type="url" class="form-input" id="fImg" placeholder="https://..."/></div>
-      <div class="form-field" style="margin-bottom:14px"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Especificações (uma por linha: Rótulo:Valor)</label><textarea class="form-input" id="fSpecs" rows="4" placeholder="Comprimento: 2m&#10;Largura: 900mm" style="min-height:90px"></textarea></div>
-      <div class="form-field" style="margin-bottom:20px"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Diferenciais (um por linha)</label><textarea class="form-input" id="fFeats" rows="3" placeholder="Alta resistência&#10;Garantia 5 anos" style="min-height:80px"></textarea></div>
+
+      <!-- MULTI-IMAGE TABS -->
+      <div class="form-field" style="margin-bottom:14px">
+        <label style="display:block;font-weight:600;font-size:12px;margin-bottom:10px">Fotos do produto (até 3)</label>
+        <div class="img-tabs">
+          <button type="button" class="img-tab active" onclick="switchImgTab(0,this)">Foto 1 (principal)</button>
+          <button type="button" class="img-tab" onclick="switchImgTab(1,this)">Foto 2</button>
+          <button type="button" class="img-tab" onclick="switchImgTab(2,this)">Foto 3</button>
+        </div>
+        <div class="img-panel active" id="img-panel-0">
+          <div class="img-upload-row">
+            <input type="text" class="form-input" id="fImg0" placeholder="URL da foto principal"/>
+            <label style="cursor:pointer;background:var(--gray-bg);border:1px solid var(--gray-border);border-radius:var(--radius-sm);padding:8px 14px;font-size:12px;font-weight:600;white-space:nowrap">
+              <i class="fas fa-upload"></i> Arquivo<input type="file" accept="image/*" style="display:none" onchange="handleImageFile(this,'fImg0','fImgPrev0')"/>
+            </label>
+            <img id="fImgPrev0" class="img-preview" src="" alt=""/>
+          </div>
+        </div>
+        <div class="img-panel" id="img-panel-1">
+          <div class="img-upload-row">
+            <input type="text" class="form-input" id="fImg1" placeholder="URL da foto 2 (opcional)"/>
+            <label style="cursor:pointer;background:var(--gray-bg);border:1px solid var(--gray-border);border-radius:var(--radius-sm);padding:8px 14px;font-size:12px;font-weight:600;white-space:nowrap">
+              <i class="fas fa-upload"></i> Arquivo<input type="file" accept="image/*" style="display:none" onchange="handleImageFile(this,'fImg1','fImgPrev1')"/>
+            </label>
+            <img id="fImgPrev1" class="img-preview" src="" alt=""/>
+          </div>
+        </div>
+        <div class="img-panel" id="img-panel-2">
+          <div class="img-upload-row">
+            <input type="text" class="form-input" id="fImg2" placeholder="URL da foto 3 (opcional)"/>
+            <label style="cursor:pointer;background:var(--gray-bg);border:1px solid var(--gray-border);border-radius:var(--radius-sm);padding:8px 14px;font-size:12px;font-weight:600;white-space:nowrap">
+              <i class="fas fa-upload"></i> Arquivo<input type="file" accept="image/*" style="display:none" onchange="handleImageFile(this,'fImg2','fImgPrev2')"/>
+            </label>
+            <img id="fImgPrev2" class="img-preview" src="" alt=""/>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-field" style="margin-bottom:14px"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Especificações (uma por linha: Rótulo:Valor)</label><textarea class="form-input" id="fSpecs" rows="4" placeholder="Comprimento: 2m&#10;Largura: 900mm"></textarea></div>
+      <div class="form-field" style="margin-bottom:20px"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Diferenciais (um por linha)</label><textarea class="form-input" id="fFeats" rows="3" placeholder="Alta resistência&#10;Garantia 5 anos"></textarea></div>
       <button class="btn-primary" onclick="saveProduct()" style="width:100%"><i class="fas fa-save"></i> Salvar produto</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: USER ═══ -->
+<div class="modal-overlay" id="userModalOverlay" style="display:none" onclick="if(event.target===this)closeUserModal()">
+  <div class="modal" style="max-width:440px">
+    <div class="modal__header">
+      <h3 class="modal__title" id="userModalTitle">Novo usuário</h3>
+      <button class="modal__close" onclick="closeUserModal()">×</button>
+    </div>
+    <div class="modal__body">
+      <input type="hidden" id="editUserId"/>
+      <div class="form-field" style="margin-bottom:14px">
+        <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Nome completo *</label>
+        <input type="text" class="form-input" id="uName"/>
+      </div>
+      <div class="form-field" style="margin-bottom:14px">
+        <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Nome de usuário *</label>
+        <input type="text" class="form-input" id="uUsername" autocomplete="off"/>
+      </div>
+      <div class="form-field" style="margin-bottom:14px">
+        <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Senha <span id="pwOptional" style="color:var(--gray-label);font-weight:400">(deixe em branco para manter)</span></label>
+        <input type="password" class="form-input" id="uPassword" autocomplete="new-password"/>
+      </div>
+      <div class="form-field" style="margin-bottom:20px">
+        <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Perfil</label>
+        <select class="form-input" id="uRole">
+          <option value="admin">Admin (acesso total)</option>
+          <option value="editor">Editor (somente conteúdo)</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="saveUser()" style="width:100%"><i class="fas fa-save"></i> Salvar usuário</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: TESTIMONIAL ═══ -->
+<div class="modal-overlay" id="testiModalOverlay" style="display:none" onclick="if(event.target===this)closeTestimonialModal()">
+  <div class="modal" style="max-width:460px">
+    <div class="modal__header">
+      <h3 class="modal__title" id="testiModalTitle">Novo depoimento</h3>
+      <button class="modal__close" onclick="closeTestimonialModal()">×</button>
+    </div>
+    <div class="modal__body">
+      <input type="hidden" id="editTestiId"/>
+      <div class="form-field" style="margin-bottom:14px">
+        <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Nome do cliente *</label>
+        <input type="text" class="form-input" id="tName"/>
+      </div>
+      <div class="form-field" style="margin-bottom:14px">
+        <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Cargo / empresa</label>
+        <input type="text" class="form-input" id="tRole" placeholder="ex: Construtor civil — Colombo PR"/>
+      </div>
+      <div class="form-field" style="margin-bottom:14px">
+        <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Avaliação</label>
+        <div class="stars-input" id="starsInput">
+          <button type="button" class="star-btn" data-star="1">★</button>
+          <button type="button" class="star-btn" data-star="2">★</button>
+          <button type="button" class="star-btn" data-star="3">★</button>
+          <button type="button" class="star-btn" data-star="4">★</button>
+          <button type="button" class="star-btn" data-star="5">★</button>
+        </div>
+        <input type="hidden" id="tStars" value="5"/>
+      </div>
+      <div class="form-field" style="margin-bottom:14px">
+        <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Depoimento *</label>
+        <textarea class="form-input" id="tText" rows="4" placeholder="O que o cliente disse..."></textarea>
+      </div>
+      <div class="form-field" style="margin-bottom:20px">
+        <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">Foto do cliente</label>
+        <div class="img-upload-row">
+          <input type="text" class="form-input" id="tAvatar" placeholder="URL da foto (opcional)"/>
+          <label style="cursor:pointer;background:var(--gray-bg);border:1px solid var(--gray-border);border-radius:var(--radius-sm);padding:8px 14px;font-size:12px;font-weight:600;white-space:nowrap">
+            <i class="fas fa-upload"></i> Arquivo<input type="file" accept="image/*" style="display:none" onchange="handleImageFile(this,'tAvatar','tAvatarPreview')"/>
+          </label>
+          <img id="tAvatarPreview" class="img-preview" src="" alt=""/>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="saveTestimonial()" style="width:100%"><i class="fas fa-save"></i> Salvar depoimento</button>
     </div>
   </div>
 </div>
@@ -147,45 +580,59 @@
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 <script>
+/* ── Auth guard ── */
 if (!isLoggedIn()) location.href = 'admin-login.html';
 
-// Section navigation
+const ALL_SECTIONS = ['dashboard','products','users','content-home','content-sobre','content-contato','settings'];
+
+/* ── Navigation ── */
 function showSection(name) {
-  ['dashboard','products','content','settings'].forEach(s => {
-    document.getElementById(`section-${s}`).style.display = s===name?'block':'none';
+  ALL_SECTIONS.forEach(s => {
+    const el = document.getElementById(`section-${s}`);
+    if (el) el.style.display = s === name ? 'block' : 'none';
   });
-  document.querySelectorAll('.admin-nav__item').forEach(b => {
-    b.classList.toggle('active', b.dataset.section===name);
+  document.querySelectorAll('.admin-nav__item[data-section]').forEach(b => {
+    b.classList.toggle('active', b.dataset.section === name);
   });
-  const titles = {dashboard:['Dashboard','Visão geral'],products:['Produtos','Gerenciar catálogo'],content:['Conteúdo','Editar textos do site'],settings:['Configurações','Credenciais e dados']};
-  if (titles[name]) {
-    document.getElementById('pageTitle').textContent = titles[name][0];
-    document.getElementById('pageSubtitle').textContent = titles[name][1];
+  const TITLES = {
+    'dashboard':        ['Dashboard',         'Visão geral do site'],
+    'products':         ['Produtos',          'Gerenciar catálogo'],
+    'users':            ['Usuários',          'Gerenciar acesso ao painel'],
+    'content-home':     ['Conteúdo · Home',   'Seções e textos da Home'],
+    'content-sobre':    ['Conteúdo · Sobre',  'Textos e imagens da página Sobre'],
+    'content-contato':  ['Conteúdo · Contato','Textos e informações de Contato'],
+    'settings':         ['Configurações',     'Credenciais e dados'],
+  };
+  if (TITLES[name]) {
+    document.getElementById('pageTitle').textContent    = TITLES[name][0];
+    document.getElementById('pageSubtitle').textContent = TITLES[name][1];
   }
-  const topBtn = document.getElementById('topbarAction');
-  topBtn.style.display = name==='products'?'flex':'none';
-  if (name==='dashboard') loadDashboard();
-  if (name==='products') loadProductsTable();
-  if (name==='content') loadContent();
+  document.getElementById('topbarAction').style.display = name === 'products' ? 'flex' : 'none';
+  if (name === 'dashboard')       loadDashboard();
+  if (name === 'products')        loadProductsTable();
+  if (name === 'users')           loadUsers();
+  if (name === 'content-home')    loadContentHome();
+  if (name === 'content-sobre')   loadContentSobre();
+  if (name === 'content-contato') loadContentContato();
 }
 document.querySelectorAll('.admin-nav__item[data-section]').forEach(btn => {
   btn.addEventListener('click', () => showSection(btn.dataset.section));
 });
-document.getElementById('topbarAction').addEventListener('click', openModal);
+document.getElementById('topbarAction').addEventListener('click', openProductModal);
 document.getElementById('logoutBtn').addEventListener('click', () => {
-  sessionStorage.removeItem('ptrn_auth'); location.href='admin-login.html';
+  sessionStorage.removeItem('ptrn_auth'); location.href = 'admin-login.html';
 });
 
-// Dashboard
+/* ─────────── DASHBOARD ─────────── */
 function loadDashboard() {
   const prods = getProducts();
-  const cats = ['telhas','calhas','isolamento','auxiliares'];
+  const cats  = ['telhas','calhas','isolamento','auxiliares'];
   const stats = [
-    {num:prods.length,label:'Total de produtos'},
-    ...cats.map(c=>({num:prods.filter(p=>p.category===c).length,label:c.charAt(0).toUpperCase()+c.slice(1)})),
-    {num:prods.filter(p=>p.featured).length,label:'Em destaque'},
+    {num: prods.length, label:'Total de produtos'},
+    ...cats.map(c=>({num: prods.filter(p=>p.category===c).length, label: c.charAt(0).toUpperCase()+c.slice(1)})),
+    {num: prods.filter(p=>p.featured).length, label:'Em destaque'},
   ];
-  document.getElementById('statsRow').innerHTML = stats.map(s=>
+  document.getElementById('statsRow').innerHTML = stats.map(s =>
     `<div class="admin-stat"><div class="admin-stat__num">${s.num}</div><div class="admin-stat__label">${s.label}</div></div>`
   ).join('');
   document.getElementById('recentTable').innerHTML = prods.slice(0,5).map(p=>tableRow(p,false)).join('');
@@ -205,53 +652,73 @@ function tableRow(p, withActions=true) {
   </tr>`;
 }
 
+/* ─────────── PRODUCTS ─────────── */
 function loadProductsTable() {
   const prods = getProducts();
-  const ce = document.getElementById('product-count');
-  if (ce) ce.textContent = prods.length;
+  document.getElementById('product-count').textContent = prods.length;
   document.getElementById('productsTable').innerHTML = prods.map(p=>tableRow(p,true)).join('');
 }
 
-// Modal
-function openModal(p=null) {
-  document.getElementById('modalTitle').textContent = p ? 'Editar produto' : 'Novo produto';
-  document.getElementById('editId').value = p ? p.id : '';
-  document.getElementById('fName').value    = p ? p.name : '';
-  document.getElementById('fCat').value     = p ? p.category : 'telhas';
-  document.getElementById('fDesc').value    = p ? p.description||'' : '';
-  document.getElementById('fBadge').value   = p ? p.badge||'' : '';
-  document.getElementById('fFeatured').value= p ? (p.featured?'1':'0') : '0';
-  document.getElementById('fImg').value     = p ? p.image||'' : '';
-  document.getElementById('fSpecs').value   = p ? (p.specs||[]).join('\n') : '';
-  document.getElementById('fFeats').value   = p ? (p.features||[]).join('\n') : '';
-  document.getElementById('modalOverlay').style.display = 'flex';
+function switchImgTab(idx, btn) {
+  document.querySelectorAll('.img-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.img-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(`img-panel-${idx}`).classList.add('active');
 }
-function closeModal() { document.getElementById('modalOverlay').style.display = 'none'; }
+
+function openProductModal(p=null) {
+  document.getElementById('productModalTitle').textContent = p ? 'Editar produto' : 'Novo produto';
+  document.getElementById('editId').value    = p ? p.id : '';
+  document.getElementById('fName').value     = p ? p.name : '';
+  document.getElementById('fCat').value      = p ? p.category : 'telhas';
+  document.getElementById('fDesc').value     = p ? p.description||'' : '';
+  document.getElementById('fBadge').value    = p ? p.badge||'' : '';
+  document.getElementById('fFeatured').value = p ? (p.featured?'1':'0') : '0';
+  document.getElementById('fSpecs').value    = p ? (p.specs||[]).join('\n') : '';
+  document.getElementById('fFeats').value    = p ? (p.features||[]).join('\n') : '';
+
+  // 3 images
+  const imgs = p ? [p.image||'', ...(p.images||['',''])] : ['','',''];
+  [0,1,2].forEach(i => {
+    const url = imgs[i] || '';
+    document.getElementById(`fImg${i}`).value = url;
+    const prev = document.getElementById(`fImgPrev${i}`);
+    if (url) { prev.src=url; prev.classList.add('show'); }
+    else { prev.src=''; prev.classList.remove('show'); }
+  });
+  // Reset to first tab
+  document.querySelectorAll('.img-tab').forEach((t,i)=>t.classList.toggle('active',i===0));
+  document.querySelectorAll('.img-panel').forEach((p,i)=>p.classList.toggle('active',i===0));
+
+  document.getElementById('productModalOverlay').style.display = 'flex';
+}
+function closeProductModal() { document.getElementById('productModalOverlay').style.display='none'; }
 
 function editProduct(id) {
   const p = getProducts().find(x=>x.id===id);
-  if (p) openModal(p);
+  if (p) openProductModal(p);
 }
-
 function deleteProduct(id) {
   if (!confirm('Excluir este produto?')) return;
   saveProducts(getProducts().filter(p=>p.id!==id));
   loadProductsTable(); loadDashboard();
   showToast('🗑 Produto excluído.');
 }
-
 function saveProduct() {
-  const id  = parseInt(document.getElementById('editId').value);
+  const id    = parseInt(document.getElementById('editId').value);
   const prods = getProducts();
-  const obj = {
-    id: id || nextId(),
+  const img0  = document.getElementById('fImg0').value.trim();
+  const img1  = document.getElementById('fImg1').value.trim();
+  const img2  = document.getElementById('fImg2').value.trim();
+  const obj   = {
+    id:          id || nextId(),
     name:        document.getElementById('fName').value.trim(),
     category:    document.getElementById('fCat').value,
     description: document.getElementById('fDesc').value.trim(),
     badge:       document.getElementById('fBadge').value,
     featured:    document.getElementById('fFeatured').value === '1',
-    image:       document.getElementById('fImg').value.trim(),
-    images:      [],
+    image:       img0,
+    images:      [img1, img2].filter(Boolean),
     specs:       document.getElementById('fSpecs').value.split('\n').map(s=>s.trim()).filter(Boolean),
     features:    document.getElementById('fFeats').value.split('\n').map(s=>s.trim()).filter(Boolean),
   };
@@ -259,65 +726,396 @@ function saveProduct() {
   if (id) { const i=prods.findIndex(p=>p.id===id); if(i>=0) prods[i]=obj; }
   else prods.push(obj);
   saveProducts(prods);
-  closeModal(); loadProductsTable(); loadDashboard();
-  showToast('✅ Produto salvo com sucesso!');
+  closeProductModal(); loadProductsTable(); loadDashboard();
+  showToast('✅ Produto salvo!');
 }
 
-// Content editor
-const CONTENT_MAP = {
-  hero:   {label:'Hero (página inicial)',   fields:['Título','Subtítulo','Badge']},
-  about:  {label:'Sobre',                   fields:['Título da seção','Texto principal']},
-  footer: {label:'Rodapé',                  fields:['Texto de descrição']},
-};
-function loadContent() {
-  const saved = getContent();
-  document.getElementById('contentAccordion').innerHTML = Object.entries(CONTENT_MAP).map(([key,section])=>`
-    <div class="accordion-item">
-      <div class="accordion-header" onclick="toggleAccordion(this)">${section.label}<span>▼</span></div>
-      <div class="accordion-body">
-        ${section.fields.map(f=>`
-          <div class="form-field" style="margin-bottom:12px">
-            <label style="display:block;font-weight:600;font-size:12px;margin-bottom:5px">${f}</label>
-            <input class="form-input" data-key="${key}" data-field="${f}" value="${(saved[key]&&saved[key][f])||''}"/>
-          </div>`).join('')}
+/* ─────────── USERS ─────────── */
+function loadUsers() {
+  const users = getUsers();
+  if (!users.length) {
+    document.getElementById('usersList').innerHTML='<p style="color:var(--gray-label)">Nenhum usuário.</p>'; return;
+  }
+  document.getElementById('usersList').innerHTML = users.map(u=>`
+    <div class="user-card">
+      <div class="user-avatar">${(u.name||u.username||'?').charAt(0).toUpperCase()}</div>
+      <div class="user-info">
+        <div class="user-info__name">${u.name||u.username}</div>
+        <div class="user-info__meta">@${u.username}</div>
+      </div>
+      <span class="user-role-badge ${u.role==='admin'?'admin':''}">${u.role==='admin'?'Admin':'Editor'}</span>
+      <button class="btn-edit" style="margin-left:12px" onclick="editUser(${u.id})">Editar</button>
+      <button class="btn-delete" style="margin-left:6px" onclick="deleteUser(${u.id})">Excluir</button>
+    </div>`).join('');
+}
+function openUserModal(user=null) {
+  const isEdit = !!user;
+  document.getElementById('userModalTitle').textContent  = isEdit ? 'Editar usuário' : 'Novo usuário';
+  document.getElementById('editUserId').value            = user ? user.id : '';
+  document.getElementById('uName').value                 = user ? user.name||'' : '';
+  document.getElementById('uUsername').value             = user ? user.username : '';
+  document.getElementById('uPassword').value             = '';
+  document.getElementById('uRole').value                 = user ? user.role||'admin' : 'admin';
+  document.getElementById('pwOptional').style.display    = isEdit ? 'inline' : 'none';
+  document.getElementById('userModalOverlay').style.display = 'flex';
+}
+function closeUserModal() { document.getElementById('userModalOverlay').style.display='none'; }
+function editUser(id) { const u=getUsers().find(x=>x.id===id); if(u) openUserModal(u); }
+function deleteUser(id) {
+  const users=getUsers();
+  if (users.length<=1) { showToast('⚠ Mantenha ao menos 1 usuário.'); return; }
+  if (!confirm('Excluir este usuário?')) return;
+  saveUsers(users.filter(u=>u.id!==id));
+  loadUsers(); showToast('🗑 Usuário excluído.');
+}
+function saveUser() {
+  const idRaw   = document.getElementById('editUserId').value;
+  const id      = idRaw ? parseInt(idRaw) : null;
+  const name     = document.getElementById('uName').value.trim();
+  const username = document.getElementById('uUsername').value.trim();
+  const password = document.getElementById('uPassword').value;
+  const role     = document.getElementById('uRole').value;
+  if (!name||!username) { showToast('⚠ Nome e usuário obrigatórios.'); return; }
+  const users = getUsers();
+  if (users.find(u=>u.username===username && u.id!==id)) { showToast('⚠ Usuário já existe.'); return; }
+  if (id) {
+    const idx=users.findIndex(u=>u.id===id);
+    if (idx>=0) { users[idx]={...users[idx],name,username,role}; if(password) users[idx].password=password; }
+  } else {
+    if (!password) { showToast('⚠ Defina uma senha.'); return; }
+    users.push({id:nextUserId(),name,username,password,role});
+  }
+  saveUsers(users); closeUserModal(); loadUsers(); showToast('✅ Usuário salvo!');
+}
+
+/* ─────────── TESTIMONIALS ─────────── */
+let currentStars = 5;
+document.querySelectorAll('.star-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentStars = parseInt(btn.dataset.star);
+    document.getElementById('tStars').value = currentStars;
+    updateStarUI(currentStars);
+  });
+});
+function updateStarUI(n) {
+  document.querySelectorAll('.star-btn').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.star) <= n);
+  });
+}
+
+function renderTestiList() {
+  const list = getTestimonials();
+  const el   = document.getElementById('testiAdminList');
+  const empty= document.getElementById('testiEmpty');
+  if (!list.length) { el.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  el.innerHTML = list.map(t=>`
+    <div class="testi-admin-card">
+      <img class="testi-admin-avatar" src="${t.avatar||'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=60'}" alt="${t.name}"/>
+      <div class="testi-admin-body">
+        <div class="testi-admin-name">${t.name} ${'★'.repeat(t.stars||5)}</div>
+        <div class="testi-admin-role">${t.role||''}</div>
+        <div class="testi-admin-text">"${t.text}"</div>
+      </div>
+      <div class="testi-admin-actions">
+        <button class="btn-edit" onclick="editTestimonial(${t.id})">Editar</button>
+        <button class="btn-delete" onclick="deleteTestimonial(${t.id})">Excluir</button>
       </div>
     </div>`).join('');
 }
-function toggleAccordion(header) {
-  const body = header.nextElementSibling;
-  body.classList.toggle('open');
-  header.querySelector('span').textContent = body.classList.contains('open') ? '▲' : '▼';
+
+function openTestimonialModal(t=null) {
+  document.getElementById('testiModalTitle').textContent = t ? 'Editar depoimento' : 'Novo depoimento';
+  document.getElementById('editTestiId').value = t ? t.id : '';
+  document.getElementById('tName').value   = t ? t.name : '';
+  document.getElementById('tRole').value   = t ? t.role||'' : '';
+  document.getElementById('tText').value   = t ? t.text : '';
+  document.getElementById('tAvatar').value = t ? t.avatar||'' : '';
+  currentStars = t ? (t.stars||5) : 5;
+  document.getElementById('tStars').value = currentStars;
+  updateStarUI(currentStars);
+  const prev = document.getElementById('tAvatarPreview');
+  if (t&&t.avatar) { prev.src=t.avatar; prev.classList.add('show'); }
+  else { prev.src=''; prev.classList.remove('show'); }
+  document.getElementById('testiModalOverlay').style.display='flex';
 }
-function saveAllContent() {
-  const obj = {};
-  document.querySelectorAll('[data-key]').forEach(el => {
-    if (!obj[el.dataset.key]) obj[el.dataset.key] = {};
-    obj[el.dataset.key][el.dataset.field] = el.value;
-  });
-  saveContent(obj);
-  showToast('✅ Conteúdo salvo!');
+function closeTestimonialModal() { document.getElementById('testiModalOverlay').style.display='none'; }
+
+function editTestimonial(id) {
+  const t=getTestimonials().find(x=>x.id===id);
+  if(t) openTestimonialModal(t);
+}
+function deleteTestimonial(id) {
+  if(!confirm('Excluir este depoimento?')) return;
+  saveTestimonials(getTestimonials().filter(t=>t.id!==id));
+  renderTestiList(); showToast('🗑 Depoimento excluído.');
+}
+function saveTestimonial() {
+  const idRaw = document.getElementById('editTestiId').value;
+  const id    = idRaw ? parseInt(idRaw) : null;
+  const name  = document.getElementById('tName').value.trim();
+  const text  = document.getElementById('tText').value.trim();
+  if (!name||!text) { showToast('⚠ Nome e depoimento obrigatórios.'); return; }
+  const list  = getTestimonials();
+  const obj   = { id: id||nextTestimonialId(), name, role: document.getElementById('tRole').value.trim(),
+    text, stars: parseInt(document.getElementById('tStars').value)||5,
+    avatar: document.getElementById('tAvatar').value.trim() };
+  if (id) { const i=list.findIndex(t=>t.id===id); if(i>=0) list[i]=obj; }
+  else list.push(obj);
+  saveTestimonials(list);
+  closeTestimonialModal(); renderTestiList(); showToast('✅ Depoimento salvo!');
 }
 
-// Settings
+/* ─────────── CONTENT HOME ─────────── */
+function renderCatEditor() {
+  const cats = getCategories();
+  document.getElementById('catEditorGrid').innerHTML = cats.map((cat,i)=>`
+    <div class="cat-editor-card">
+      <div class="cat-editor-card__title">Categoria ${i+1}</div>
+      <div style="margin-bottom:10px">
+        <div class="section-label">Nome</div>
+        <input type="text" class="form-input" id="cat_label_${i}" value="${cat.label||''}"/>
+      </div>
+      <div class="form-grid-2" style="margin-bottom:10px">
+        <div>
+          <div class="section-label">URL (slug)</div>
+          <input type="text" class="form-input" id="cat_slug_${i}" value="${cat.slug||''}"/>
+        </div>
+        <div>
+          <div class="section-label">Qtd produtos</div>
+          <input type="number" class="form-input" id="cat_count_${i}" value="${cat.count||0}" min="0"/>
+        </div>
+      </div>
+      <div class="form-grid-2" style="margin-bottom:10px">
+        <div>
+          <div class="section-label">Ícone (emoji)</div>
+          <input type="text" class="form-input" id="cat_icon_${i}" value="${cat.icon||''}" style="font-size:18px"/>
+        </div>
+        <div>
+          <div class="section-label">Cor</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <input type="color" id="cat_color_${i}" value="${cat.color||'#1E84BB'}" style="width:40px;height:36px;border:1px solid var(--gray-border);border-radius:var(--radius-sm);cursor:pointer;padding:2px"/>
+            <input type="text" class="form-input" id="cat_colorhex_${i}" value="${cat.color||'#1E84BB'}" style="font-size:12px" oninput="document.getElementById('cat_color_${i}').value=this.value"/>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Imagem</div>
+        <div class="img-upload-row" style="margin-top:4px">
+          <input type="text" class="form-input" id="cat_img_${i}" value="${cat.img||''}" placeholder="URL"/>
+          <label style="cursor:pointer;background:var(--gray-bg);border:1px solid var(--gray-border);border-radius:var(--radius-sm);padding:8px 12px;font-size:11px;font-weight:600;white-space:nowrap">
+            <i class="fas fa-upload"></i><input type="file" accept="image/*" style="display:none" onchange="handleImageFile(this,'cat_img_${i}','cat_prev_${i}')"/>
+          </label>
+          <img id="cat_prev_${i}" class="img-preview ${cat.img?'show':''}" src="${cat.img||''}" alt=""/>
+        </div>
+      </div>
+      <div style="display:none"><input id="cat_colorhex_sync_${i}" oninput="document.getElementById('cat_colorhex_${i}').value=this.value;document.getElementById('cat_color_${i}').value=this.value"/></div>
+    </div>`).join('');
+
+  // Sync color picker → hex text
+  cats.forEach((_,i) => {
+    const picker = document.getElementById(`cat_color_${i}`);
+    const hex    = document.getElementById(`cat_colorhex_${i}`);
+    if (picker&&hex) picker.addEventListener('input', ()=>hex.value=picker.value);
+  });
+}
+
+function loadContentHome() {
+  const h  = getSection('home','hero');
+  const w  = getSection('home','why');
+  const c  = getSection('home','cta');
+  const n  = getSection('home','newsletter');
+  const vis= getVisibility();
+
+  // Visibility
+  ['categories','featured','why','testimonials','ctaBand','newsletter'].forEach(k => {
+    const el = document.getElementById(`vis_${k}`);
+    if (el) el.checked = vis[k] !== false;
+  });
+
+  // Hero
+  setVal('home_hero_badge',      h.badge);
+  setVal('home_hero_title',      h.title);
+  setVal('home_hero_subtitle',   h.subtitle);
+  setVal('home_hero_bgImage',    h.bgImage);
+  setVal('home_hero_cta1',       h.cta1);
+  setVal('home_hero_cta2',       h.cta2);
+  setVal('home_hero_stat1',      h.stat1);
+  setVal('home_hero_stat1label', h.stat1label);
+  setVal('home_hero_stat2',      h.stat2);
+  setVal('home_hero_stat2label', h.stat2label);
+  setVal('home_hero_stat3',      h.stat3);
+  setVal('home_hero_stat3label', h.stat3label);
+  setImgPreview('home_hero_bgImage','home_hero_bgPreview');
+
+  // Categories
+  renderCatEditor();
+
+  // Why
+  setVal('home_why_title',      w.title);
+  setVal('home_why_text',       w.text);
+  setVal('home_why_image',      w.image);
+  setVal('home_why_statNum',    w.statNum);
+  setVal('home_why_statLabel',  w.statLabel);
+  setVal('home_why_badgeNum',   w.badgeNum);
+  setVal('home_why_badgeLabel', w.badgeLabel);
+  setImgPreview('home_why_image','home_why_imgPreview');
+
+  // Testimonials
+  renderTestiList();
+
+  // CTA
+  setVal('home_cta_title',    c.title);
+  setVal('home_cta_subtitle', c.subtitle);
+  setVal('home_cta_btnText',  c.btnText);
+
+  // Newsletter
+  setVal('home_newsletter_title',    n.title);
+  setVal('home_newsletter_subtitle', n.subtitle);
+  setVal('home_newsletter_btnText',  n.btnText);
+}
+
+function saveContentHome() {
+  // Visibility
+  const vis = {};
+  ['categories','featured','why','testimonials','ctaBand','newsletter'].forEach(k => {
+    const el = document.getElementById(`vis_${k}`);
+    vis[k] = el ? el.checked : true;
+  });
+
+  // Categories
+  const catCount = getCategories().length;
+  const cats = Array.from({length:catCount},(_,i)=>({
+    slug:  getVal(`cat_slug_${i}`),
+    label: getVal(`cat_label_${i}`),
+    count: parseInt(getVal(`cat_count_${i}`))||0,
+    icon:  getVal(`cat_icon_${i}`),
+    color: getVal(`cat_colorhex_${i}`)||getVal(`cat_color_${i}`),
+    img:   getVal(`cat_img_${i}`),
+  }));
+
+  const content = getContent();
+  content.home  = content.home || {};
+
+  content.home.visibility = vis;
+  content.home.categories = cats;
+  content.home.hero = {
+    badge:      getVal('home_hero_badge'),
+    title:      getVal('home_hero_title'),
+    subtitle:   getVal('home_hero_subtitle'),
+    bgImage:    getVal('home_hero_bgImage'),
+    cta1:       getVal('home_hero_cta1'),
+    cta2:       getVal('home_hero_cta2'),
+    stat1:      getVal('home_hero_stat1'),  stat1label: getVal('home_hero_stat1label'),
+    stat2:      getVal('home_hero_stat2'),  stat2label: getVal('home_hero_stat2label'),
+    stat3:      getVal('home_hero_stat3'),  stat3label: getVal('home_hero_stat3label'),
+  };
+  content.home.why = {
+    title:      getVal('home_why_title'),
+    text:       getVal('home_why_text'),
+    image:      getVal('home_why_image'),
+    statNum:    getVal('home_why_statNum'),
+    statLabel:  getVal('home_why_statLabel'),
+    badgeNum:   getVal('home_why_badgeNum'),
+    badgeLabel: getVal('home_why_badgeLabel'),
+  };
+  content.home.cta = {
+    title:   getVal('home_cta_title'),
+    subtitle:getVal('home_cta_subtitle'),
+    btnText: getVal('home_cta_btnText'),
+  };
+  content.home.newsletter = {
+    title:   getVal('home_newsletter_title'),
+    subtitle:getVal('home_newsletter_subtitle'),
+    btnText: getVal('home_newsletter_btnText'),
+  };
+
+  saveContent(content);
+  flashSave('home-save-msg');
+}
+
+/* ─────────── CONTENT SOBRE ─────────── */
+function loadContentSobre() {
+  const h=getSection('sobre','hero'), hi=getSection('sobre','history'),
+        m=getSection('sobre','mission'), p=getSection('sobre','pillars');
+  setVal('sobre_hero_title',h.title); setVal('sobre_hero_subtitle',h.subtitle);
+  setVal('sobre_history_title',hi.title); setVal('sobre_history_text1',hi.text1);
+  setVal('sobre_history_text2',hi.text2); setVal('sobre_history_quote',hi.quote);
+  setVal('sobre_history_quoteAuthor',hi.quoteAuthor); setVal('sobre_history_image',hi.image);
+  setVal('sobre_history_badgeNum',hi.badgeNum); setVal('sobre_history_badgeLabel',hi.badgeLabel);
+  setImgPreview('sobre_history_image','sobre_hist_imgPreview');
+  setVal('sobre_mission_title',m.title); setVal('sobre_mission_text',m.text);
+  ['p1','p2','p3','p4'].forEach(k=>{ setVal(`sobre_pillars_${k}title`,p[`${k}title`]); setVal(`sobre_pillars_${k}text`,p[`${k}text`]); });
+}
+function saveContentSobre() {
+  const content=getContent(); content.sobre=content.sobre||{};
+  content.sobre.hero={title:getVal('sobre_hero_title'),subtitle:getVal('sobre_hero_subtitle')};
+  content.sobre.history={title:getVal('sobre_history_title'),text1:getVal('sobre_history_text1'),text2:getVal('sobre_history_text2'),quote:getVal('sobre_history_quote'),quoteAuthor:getVal('sobre_history_quoteAuthor'),image:getVal('sobre_history_image'),badgeNum:getVal('sobre_history_badgeNum'),badgeLabel:getVal('sobre_history_badgeLabel')};
+  content.sobre.mission={title:getVal('sobre_mission_title'),text:getVal('sobre_mission_text')};
+  const p={};['p1','p2','p3','p4'].forEach(k=>{p[`${k}title`]=getVal(`sobre_pillars_${k}title`);p[`${k}text`]=getVal(`sobre_pillars_${k}text`);});
+  content.sobre.pillars=p; saveContent(content); flashSave('sobre-save-msg');
+}
+
+/* ─────────── CONTENT CONTATO ─────────── */
+function loadContentContato() {
+  const h=getSection('contato','hero'),i=getSection('contato','info'),f=getSection('contato','form');
+  setVal('contato_hero_title',h.title); setVal('contato_hero_subtitle',h.subtitle);
+  setVal('contato_info_address',i.address); setVal('contato_info_phone',i.phone);
+  setVal('contato_info_whatsapp',i.whatsapp); setVal('contato_info_hours',i.hours);
+  setVal('contato_info_instagram',i.instagram);
+  setVal('contato_form_title',f.title); setVal('contato_form_subtitle',f.subtitle); setVal('contato_form_btnText',f.btnText);
+}
+function saveContentContato() {
+  const content=getContent(); content.contato=content.contato||{};
+  content.contato.hero={title:getVal('contato_hero_title'),subtitle:getVal('contato_hero_subtitle')};
+  content.contato.info={address:getVal('contato_info_address'),phone:getVal('contato_info_phone'),whatsapp:getVal('contato_info_whatsapp'),hours:getVal('contato_info_hours'),instagram:getVal('contato_info_instagram')};
+  content.contato.form={title:getVal('contato_form_title'),subtitle:getVal('contato_form_subtitle'),btnText:getVal('contato_form_btnText')};
+  saveContent(content); flashSave('contato-save-msg');
+}
+
+/* ─────────── SETTINGS ─────────── */
 function saveCredentials() {
-  const u = document.getElementById('newUser').value.trim();
-  const p = document.getElementById('newPw').value;
-  const c = document.getElementById('confirmPw').value;
-  if (!u||!p) { showToast('⚠ Preencha todos os campos'); return; }
-  if (p!==c)  { showToast('⚠ Senhas não conferem'); return; }
-  localStorage.setItem('ptrn_admin', JSON.stringify({username:u,password:p}));
+  const u=document.getElementById('newUser').value.trim(), p=document.getElementById('newPw').value, c=document.getElementById('confirmPw').value;
+  if(!u||!p){showToast('⚠ Preencha todos os campos');return;}
+  if(p!==c){showToast('⚠ Senhas não conferem');return;}
+  const users=getUsers(), admin=users.find(x=>x.role==='admin');
+  if(admin){admin.username=u;admin.password=p;saveUsers(users);}
   showToast('✅ Credenciais atualizadas!');
 }
 function resetData() {
-  if (!confirm('Restaurar TODOS os dados padrão? Esta ação não pode ser desfeita.')) return;
-  localStorage.removeItem('ptrn_products');
-  localStorage.removeItem('ptrn_content');
-  initData();
-  loadDashboard(); loadProductsTable();
-  showToast('✅ Dados restaurados com sucesso!');
+  if(!confirm('Restaurar TODOS os dados padrão?')) return;
+  [STORAGE_KEYS.products,STORAGE_KEYS.content,STORAGE_KEYS.users].forEach(k=>localStorage.removeItem(k));
+  initData(); loadDashboard(); showToast('✅ Dados restaurados!');
 }
 
-// Init
+/* ─────────── SHARED HELPERS ─────────── */
+function handleImageFile(input, urlFieldId, previewId) {
+  const file=input.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const url=e.target.result;
+    document.getElementById(urlFieldId).value=url;
+    const prev=document.getElementById(previewId);
+    if(prev){prev.src=url;prev.classList.add('show');}
+  };
+  reader.readAsDataURL(file);
+}
+function getVal(id){const el=document.getElementById(id);return el?el.value:'';}
+function setVal(id,val){const el=document.getElementById(id);if(el)el.value=val||'';}
+function setImgPreview(urlId,prevId){
+  const url=getVal(urlId),prev=document.getElementById(prevId);
+  if(prev&&url){prev.src=url;prev.classList.add('show');}
+  else if(prev){prev.src='';prev.classList.remove('show');}
+}
+function flashSave(msgId){
+  showToast('✅ Conteúdo salvo!');
+  const el=document.getElementById(msgId);
+  if(!el)return;
+  el.style.display='inline';
+  setTimeout(()=>el.style.display='none',3000);
+}
+
+/* ─── Init ─── */
 loadDashboard();
 </script>
 </body>

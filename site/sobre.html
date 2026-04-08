@@ -13,8 +13,7 @@
 
 <nav class="nav scrolled" id="nav">
   <a href="index.html" class="nav__logo">
-    <div class="nav__logo-badge">PA</div>
-    <div><div class="nav__logo-name">PATRUNI AÇOS</div><div class="nav__logo-sub">DISTRIBUIDORA OFICIAL</div></div>
+    <img src="" alt="Patruni Aços" style="height:42px;width:auto;display:block"/>
   </a>
   <ul class="nav__links">
     <li><a href="index.html">Home</a></li>
@@ -123,7 +122,7 @@
 
 <footer class="footer">
   <div class="footer__grid">
-    <div><div class="footer__logo"><div class="footer__logo-badge">PA</div><div><div class="footer__logo-name">PATRUNI AÇOS</div><div class="footer__logo-sub">DISTRIBUIDORA OFICIAL</div></div></div><p class="footer__desc">Distribuidora de telhas metálicas, calhas e acessórios para obras em toda a região metropolitana de Curitiba.</p></div>
+    <div><div class="footer__logo"><img src="img/logo.png" alt="Patruni Aços" style="height:36px;width:auto"/></div><p class="footer__desc">Distribuidora de telhas metálicas, calhas e acessórios para obras em toda a região metropolitana de Curitiba.</p></div>
     <div><div class="footer__heading">Navegação</div><a href="index.html" class="footer__link">Home</a><a href="produtos.html" class="footer__link">Produtos</a><a href="sobre.html" class="footer__link">Sobre</a><a href="contato.html" class="footer__link">Contato</a></div>
     <div><div class="footer__heading">Produtos</div><a href="produtos.html?cat=telhas" class="footer__link">Telhas Metálicas</a><a href="produtos.html?cat=calhas" class="footer__link">Calhas e Rufos</a><a href="produtos.html?cat=isolamento" class="footer__link">Isolamento</a><a href="produtos.html?cat=auxiliares" class="footer__link">Acessórios</a></div>
     <div><div class="footer__heading">Contato</div><div class="footer__info"><span class="footer__info-icon">📍</span><span class="footer__info-text">R. Rosália Kubis Weigert, 172 - Colombo-PR</span></div><div class="footer__info"><span class="footer__info-icon">📞</span><span class="footer__info-text">(41) 3367-6060</span></div><div class="footer__info"><span class="footer__info-icon">🕐</span><span class="footer__info-text">Seg–Sex 8h–18h | Sáb 8h–12h</span></div></div>
@@ -135,5 +134,45 @@
 <div id="toast"></div>
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
+<script>
+// ── Apply CMS content from admin panel ──────────────────────────────────
+(function applyContent() {
+  function txt(sel, val)  { if (val) { const el = document.querySelector(sel); if (el) el.textContent = val; } }
+
+  const h  = getSection('sobre','hero');
+  const hi = getSection('sobre','history');
+  const m  = getSection('sobre','mission');
+  const p  = getSection('sobre','pillars');
+
+  // Page hero
+  txt('.page-hero__title', h.title);
+  txt('.page-hero__sub',   h.subtitle);
+
+  // History
+  txt('.sobre-history__title', hi.title);
+  const htxts = document.querySelectorAll('.sobre-history__text');
+  if (hi.text1 && htxts[0]) htxts[0].textContent = hi.text1;
+  if (hi.text2 && htxts[1]) htxts[1].textContent = hi.text2;
+  const quoteP    = document.querySelector('.sobre-history__quote p');
+  const quoteCite = document.querySelector('.sobre-history__quote cite');
+  if (quoteP    && hi.quote)       quoteP.textContent    = `"${hi.quote}"`;
+  if (quoteCite && hi.quoteAuthor) quoteCite.textContent = `— ${hi.quoteAuthor}`;
+  if (hi.image) { const img = document.querySelector('.sobre-history__img'); if(img) img.src = hi.image; }
+  txt('.sobre-history__badge-num',   hi.badgeNum);
+  txt('.sobre-history__badge-label', hi.badgeLabel);
+
+  // Mission
+  txt('.sobre-mission__title', m.title);
+  txt('.sobre-mission__text',  m.text);
+
+  // Pillars
+  const cards = document.querySelectorAll('.pillar-card');
+  [[p.p1title, p.p1text],[p.p2title, p.p2text],[p.p3title, p.p3text],[p.p4title, p.p4text]].forEach(([title, text], i) => {
+    if (!cards[i]) return;
+    if (title) { const el = cards[i].querySelector('.pillar-card__title'); if(el) el.textContent = title; }
+    if (text)  { const el = cards[i].querySelector('.pillar-card__text');  if(el) el.textContent = text;  }
+  });
+})();
+</script>
 </body>
 </html>

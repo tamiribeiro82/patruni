@@ -16,11 +16,7 @@
 <!-- NAV -->
 <nav class="nav" id="nav">
   <a href="index.html" class="nav__logo">
-    <div class="nav__logo-badge">PA</div>
-    <div>
-      <div class="nav__logo-name">PATRUNI AÇOS</div>
-      <div class="nav__logo-sub">DISTRIBUIDORA OFICIAL</div>
-    </div>
+    <img src="" alt="Patruni Aços" style="height:42px;width:auto;display:block"/>
   </a>
   <ul class="nav__links">
     <li><a href="index.html" class="active">Home</a></li>
@@ -60,7 +56,7 @@
     </h1>
     <p class="hero__subtitle">
       Telhas metálicas, calhas, painéis e acessórios para obras residenciais, comerciais e industriais.
-      Qualidade comprovada com entrega ágil em toda a região de Curitiba.
+      Qualidade comprovada com entrega ágil em toda Curitiba e Região Metropolitana.
     </p>
     <div class="hero__ctas">
       <a href="produtos.html" class="btn-primary">Ver catálogo completo <i class="fas fa-arrow-right"></i></a>
@@ -197,13 +193,7 @@
 <footer class="footer">
   <div class="footer__grid">
     <div>
-      <div class="footer__logo">
-        <div class="footer__logo-badge">PA</div>
-        <div>
-          <div class="footer__logo-name">PATRUNI AÇOS</div>
-          <div class="footer__logo-sub">DISTRIBUIDORA OFICIAL</div>
-        </div>
-      </div>
+      <div class="footer__logo"><img src="img/logo.png" alt="Patruni Aços" style="height:36px;width:auto"/></div>
       <p class="footer__desc">Distribuidora de telhas metálicas, calhas e acessórios para obras em toda a região metropolitana de Curitiba.</p>
     </div>
     <div>
@@ -243,20 +233,13 @@
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 <script>
-// Categories data
-const CATEGORIES = [
-  { slug:'telhas',     label:'Telhas Metálicas',   count:12, color:'#1E84BB', icon:'🏗️',
-    img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75' },
-  { slug:'calhas',     label:'Calhas e Rufos',      count:8,  color:'#F28C28', icon:'🌊',
-    img:'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&q=75' },
-  { slug:'isolamento', label:'Isolamento Térmico',  count:5,  color:'#2D9E6B', icon:'🌡️',
-    img:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=75' },
-  { slug:'auxiliares', label:'Acessórios e Fixação',count:14, color:'#7C3AED', icon:'🔩',
-    img:'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&q=75' },
-];
+// ── Section visibility ───────────────────────────────────────────────────
+const vis = getVisibility();
+function sectionVisible(key) { return vis[key] !== false; }
 
-// Render categories
+// ── Categories from CMS ──────────────────────────────────────────────────
 const cg = document.getElementById('categoriesGrid');
+const CATEGORIES = getCategories();
 CATEGORIES.forEach(cat => {
   cg.innerHTML += `
     <a href="produtos.html?cat=${cat.slug}" class="cat-card">
@@ -270,18 +253,101 @@ CATEGORIES.forEach(cat => {
       <div class="cat-card__tag" style="color:${cat.color}">Ver todos</div>
     </a>`;
 });
+// Hide categories section if disabled
+if (!sectionVisible('categories')) {
+  document.querySelector('.categories') && (document.querySelector('.categories').style.display='none');
+}
 
-// Render featured products
-const fg = document.getElementById('featuredGrid');
-const prods = getProducts().filter(p => p.featured).slice(0,3);
+// ── Featured products (up to 4) ──────────────────────────────────────────
+const fg    = document.getElementById('featuredGrid');
+const prods = getProducts().filter(p => p.featured).slice(0,4);
 prods.forEach(p => { fg.innerHTML += renderProductCard(p); });
+// Hide featured section if disabled
+if (!sectionVisible('featured')) {
+  const sec = fg.closest('section'); if(sec) sec.style.display='none';
+}
 
-// Newsletter
+// ── Testimonials from CMS ────────────────────────────────────────────────
+const testiGrid = document.querySelector('.testimonials__grid');
+if (testiGrid) {
+  const testis = getTestimonials();
+  testiGrid.innerHTML = testis.map(t => `
+    <div class="testi-card reveal">
+      <div class="testi-card__stars">${'★'.repeat(t.stars||5)}</div>
+      <div class="testi-card__quote">"</div>
+      <p class="testi-card__text">${t.text}</p>
+      <div class="testi-card__author">
+        ${t.avatar ? `<img src="${t.avatar}" alt="${t.name}" class="testi-card__avatar"/>` : `<div class="testi-card__avatar" style="background:linear-gradient(135deg,var(--blue),#1565A8);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:16px">${t.name.charAt(0)}</div>`}
+        <div><div class="testi-card__name">${t.name}</div><div class="testi-card__role">${t.role||''}</div></div>
+      </div>
+    </div>`).join('');
+}
+// Hide testimonials section if disabled
+if (!sectionVisible('testimonials')) {
+  const sec = document.querySelector('.testimonials'); if(sec) sec.style.display='none';
+}
+
+// ── Newsletter ────────────────────────────────────────────────────────────
 document.getElementById('newsletterForm').addEventListener('submit', e => {
   e.preventDefault();
   showToast('✅ Cadastrado com sucesso!');
   e.target.reset();
 });
+// Hide if disabled
+if (!sectionVisible('newsletter')) {
+  const sec = document.querySelector('.newsletter'); if(sec) sec.style.display='none';
+}
+if (!sectionVisible('ctaBand')) {
+  const sec = document.querySelector('.cta-band'); if(sec) sec.style.display='none';
+}
+
+// ── Apply CMS text/image content ─────────────────────────────────────────
+(function applyContent() {
+  function txt(sel, val) { if (val) { const el = document.querySelector(sel); if (el) el.textContent = val; } }
+
+  const h = getSection('home','hero');
+  const w = getSection('home','why');
+  const c = getSection('home','cta');
+  const n = getSection('home','newsletter');
+
+  // Hero
+  txt('.hero__badge-text', h.badge);
+  if (h.title)   { const el = document.querySelector('.hero__title');    if(el) el.innerHTML = h.title; }
+  txt('.hero__subtitle', h.subtitle);
+  if (h.bgImage) { const el = document.getElementById('heroBg');         if(el) el.style.backgroundImage = `url('${h.bgImage}')`; }
+
+  const sVals   = document.querySelectorAll('.hero__stat-value');
+  const sLabels = document.querySelectorAll('.hero__stat-label');
+  [[h.stat1,h.stat1label],[h.stat2,h.stat2label],[h.stat3,h.stat3label]].forEach(([v,l],i) => {
+    if (v && sVals[i])   sVals[i].textContent   = v;
+    if (l && sLabels[i]) sLabels[i].textContent = l;
+  });
+  const ctas = document.querySelectorAll('.hero__ctas a');
+  if (h.cta1 && ctas[0]) ctas[0].innerHTML  = `${h.cta1} <i class="fas fa-arrow-right"></i>`;
+  if (h.cta2 && ctas[1]) ctas[1].textContent = h.cta2;
+
+  // Why
+  if (w.title) { const el = document.querySelector('.why__title'); if(el) el.innerHTML = w.title; }
+  txt('.why__text',       w.text);
+  if (w.image) { const el = document.querySelector('.why__img'); if(el) el.src = w.image; }
+  txt('.why__stat-num',   w.statNum);
+  txt('.why__stat-label', w.statLabel);
+  txt('.why__badge-num',  w.badgeNum);
+  if (w.badgeLabel) { const el = document.querySelector('.why__badge-label'); if(el) el.innerHTML = w.badgeLabel; }
+  if (!sectionVisible('why')) {
+    const sec = document.querySelector('.why'); if(sec) sec.style.display='none';
+  }
+
+  // CTA Band
+  txt('.cta-band__title', c.title);
+  txt('.cta-band__sub',   c.subtitle);
+  if (c.btnText) { const el = document.querySelector('.cta-band .btn-orange'); if(el) el.innerHTML = `<i class="fab fa-whatsapp"></i> ${c.btnText}`; }
+
+  // Newsletter
+  txt('.newsletter__title', n.title);
+  txt('.newsletter__sub',   n.subtitle);
+  txt('.newsletter__btn',   n.btnText);
+})();
 </script>
 </body>
 </html>
